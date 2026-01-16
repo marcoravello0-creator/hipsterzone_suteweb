@@ -10,7 +10,7 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-[#1a1a1a] overflow-x-hidden">
       <HeroSection />
       <SocialProofSection />
       <TransformationSection />

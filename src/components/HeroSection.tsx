@@ -10,39 +10,45 @@ const HeroSection = () => {
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background image with overlay */}
+      {/* Background image with overlay - STRAIGHT EDGES, NO WAVES */}
       <div className="absolute inset-0">
         <img 
           src={heroBg} 
           alt="" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-background/80" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background" />
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-[#1a1a1a]/85" />
+        {/* Gradient overlay - straight, no curves */}
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1a1a]/60 to-[#1a1a1a]" />
       </div>
 
       {/* Decorative neon elements */}
-      <div className="absolute top-1/4 left-10 w-32 h-32 bg-neon-magenta/20 blur-[100px]" />
-      <div className="absolute bottom-1/4 right-10 w-40 h-40 bg-neon-cyan/20 blur-[100px]" />
+      <div className="absolute top-1/4 left-10 w-40 h-40 bg-accent/20 blur-[120px]" />
+      <div className="absolute bottom-1/4 right-10 w-48 h-48 bg-secondary/20 blur-[120px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 blur-[200px]" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-        {/* Logo placeholder */}
-        <div className="mb-8 inline-flex items-center justify-center w-20 h-20 border-2 border-primary bg-background/80 backdrop-blur-sm">
+        {/* Logo - SHARP corners */}
+        <div 
+          className="mb-10 inline-flex items-center justify-center w-20 h-20 border-2 border-primary bg-[#1a1a1a]/90 backdrop-blur-sm animate-scale-in"
+          style={{ animationDelay: "0.1s", animationFillMode: "both" }}
+        >
           <span className="text-primary font-display font-black text-2xl">HZ</span>
         </div>
 
-        {/* Main headline */}
+        {/* Main headline - white, Poppins Bold, spaced */}
         <h1 
-          className="font-display font-bold text-4xl md:text-5xl lg:text-7xl text-foreground mb-4 tracking-tight animate-fade-in"
+          className="font-display font-bold text-4xl md:text-5xl lg:text-7xl text-foreground mb-6 tracking-[0.05em] animate-fade-in"
           style={{ animationDelay: "0.2s", animationFillMode: "both" }}
         >
           NON FACCIO SOLO VESTITI
         </h1>
 
-        {/* Sub headline with neon effect */}
+        {/* Sub headline - yellow #ffff00, 96px equivalent, glowing pulse */}
         <h2 
-          className="font-display font-black text-3xl md:text-5xl lg:text-7xl text-neon-yellow mb-8 animate-fade-in"
+          className="font-display font-black text-3xl md:text-5xl lg:text-[5.5rem] leading-tight text-primary animate-neon-pulse animate-fade-in"
           style={{ animationDelay: "0.4s", animationFillMode: "both" }}
         >
           RENDO LE PERSONE RICONOSCIBILI
@@ -50,13 +56,13 @@ const HeroSection = () => {
 
         {/* Subtext */}
         <p 
-          className="font-serif italic text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-in"
+          className="font-serif italic text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mt-8 mb-12 leading-relaxed animate-fade-in"
           style={{ animationDelay: "0.6s", animationFillMode: "both" }}
         >
           Trasformo capi in identità personali. Ogni pezzo racconta una storia.
         </p>
 
-        {/* CTA Button */}
+        {/* CTA Button - yellow, sharp corners, hover skew+glow */}
         <div 
           className="animate-fade-in"
           style={{ animationDelay: "0.8s", animationFillMode: "both" }}
@@ -65,6 +71,7 @@ const HeroSection = () => {
             variant="hero" 
             size="xl"
             onClick={scrollToNext}
+            className="min-w-[280px]"
           >
             Scopri Come Funziona
           </Button>
@@ -74,11 +81,14 @@ const HeroSection = () => {
       {/* Scroll indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-scroll-indicator"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-scroll-indicator"
         aria-label="Scroll to next section"
       >
-        <ChevronDown className="w-8 h-8" />
+        <ChevronDown className="w-10 h-10" />
       </button>
+
+      {/* Bottom decorative line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
     </section>
   );
 };
