@@ -9,86 +9,146 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background image with overlay - STRAIGHT EDGES, NO WAVES */}
+    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden pt-[70px]">
+      {/* Background image with layered overlays */}
       <div className="absolute inset-0">
         <img 
           src={heroBg} 
           alt="" 
           className="w-full h-full object-cover"
         />
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-[#1a1a1a]/85" />
-        {/* Gradient overlay - straight, no curves */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1a1a]/60 to-[#1a1a1a]" />
+        
+        {/* Layer 1: Dark base overlay */}
+        <div className="absolute inset-0 bg-[#1a1a1a]/80" />
+        
+        {/* Layer 2: Teal gradient from top */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0f2f2f]/40 via-transparent to-[#1a1a1a]" />
+        
+        {/* Layer 3: Noise texture overlay */}
+        <div 
+          className="absolute inset-0 opacity-[0.08]"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+          }}
+        />
+        
+        {/* Layer 4: Diagonal lines decoration */}
+        <div 
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage: `repeating-linear-gradient(
+              45deg,
+              transparent,
+              transparent 50px,
+              hsl(191 100% 50% / 0.3) 50px,
+              hsl(191 100% 50% / 0.3) 51px
+            )`
+          }}
+        />
       </div>
 
-      {/* Decorative neon elements */}
-      <div className="absolute top-1/4 left-10 w-40 h-40 bg-accent/20 blur-[120px]" />
-      <div className="absolute bottom-1/4 right-10 w-48 h-48 bg-secondary/20 blur-[120px]" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 blur-[200px]" />
+      {/* Decorative neon blurs - more dramatic */}
+      <div className="absolute top-1/4 left-10 w-64 h-64 bg-[#00d4ff]/25 blur-[150px]" />
+      <div className="absolute bottom-1/4 right-10 w-72 h-72 bg-[#ff00aa]/20 blur-[150px]" />
+      <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-[#ffff00]/5 blur-[250px]" />
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-        {/* Logo - SHARP corners */}
-        <div 
-          className="mb-10 inline-flex items-center justify-center w-20 h-20 border-2 border-primary bg-[#1a1a1a]/90 backdrop-blur-sm animate-scale-in"
-          style={{ animationDelay: "0.1s", animationFillMode: "both" }}
-        >
-          <span className="text-primary font-display font-black text-2xl">HZ</span>
-        </div>
+      {/* Geometric accent lines */}
+      <div className="absolute top-[70px] left-0 w-[2px] h-[40%] bg-gradient-to-b from-[#00d4ff] to-transparent opacity-50" />
+      <div className="absolute bottom-0 right-20 w-[2px] h-[30%] bg-gradient-to-t from-[#ff00aa] to-transparent opacity-40" />
+      <div className="absolute top-[100px] right-[15%] w-[100px] h-[2px] bg-[#00d4ff]/30" />
+      <div className="absolute bottom-[20%] left-[10%] w-[150px] h-[2px] bg-[#ff00aa]/20" />
 
-        {/* Main headline - white, Poppins Bold, spaced */}
-        <h1 
-          className="font-display font-bold text-4xl md:text-5xl lg:text-7xl text-foreground mb-6 tracking-[0.05em] animate-fade-in"
-          style={{ animationDelay: "0.2s", animationFillMode: "both" }}
-        >
-          NON FACCIO SOLO VESTITI
-        </h1>
+      {/* Logo HZ - Top right, BIGGER */}
+      <div 
+        className="absolute top-[130px] right-8 md:right-16 w-[100px] h-[100px] md:w-[120px] md:h-[120px] border-2 border-primary bg-[#1a1a1a]/90 backdrop-blur-sm flex items-center justify-center z-20 animate-scale-in"
+        style={{ 
+          animationDelay: "0.1s", 
+          animationFillMode: "both",
+          boxShadow: "0 0 30px hsl(60 100% 50% / 0.4), 0 0 60px hsl(60 100% 50% / 0.2)"
+        }}
+      >
+        <span className="text-primary font-display font-black text-4xl md:text-5xl animate-neon-pulse">HZ</span>
+      </div>
 
-        {/* Sub headline - yellow #ffff00, 96px equivalent, glowing pulse */}
-        <h2 
-          className="font-display font-black text-3xl md:text-5xl lg:text-[5.5rem] leading-tight text-primary animate-neon-pulse animate-fade-in"
-          style={{ animationDelay: "0.4s", animationFillMode: "both" }}
-        >
-          RENDO LE PERSONE RICONOSCIBILI
-        </h2>
-
-        {/* Subtext */}
-        <p 
-          className="font-serif italic text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mt-8 mb-12 leading-relaxed animate-fade-in"
-          style={{ animationDelay: "0.6s", animationFillMode: "both" }}
-        >
-          Trasformo capi in identità personali. Ogni pezzo racconta una storia.
-        </p>
-
-        {/* CTA Button - yellow, sharp corners, hover skew+glow */}
-        <div 
-          className="animate-fade-in"
-          style={{ animationDelay: "0.8s", animationFillMode: "both" }}
-        >
-          <Button 
-            variant="hero" 
-            size="xl"
-            onClick={scrollToNext}
-            className="min-w-[280px]"
+      {/* Content - ASYMMETRIC, LEFT aligned */}
+      <div className="relative z-10 w-full px-6 md:px-10 lg:px-16 pb-20 md:pb-32 max-w-[1400px]">
+        <div className="max-w-4xl">
+          {/* H1 - Top left, with text stroke effect */}
+          <h1 
+            className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-4 md:mb-6 tracking-[0.15em] leading-[1.1] animate-fade-in"
+            style={{ 
+              animationDelay: "0.2s", 
+              animationFillMode: "both",
+              textShadow: "2px 4px 20px rgba(0,0,0,0.8), 0 0 40px rgba(0,0,0,0.5)",
+              WebkitTextStroke: "0.5px hsl(191 100% 50% / 0.3)"
+            }}
           >
-            Scopri Come Funziona
-          </Button>
+            NON FACCIO SOLO VESTITI
+          </h1>
+
+          {/* H2 - Yellow with DRAMATIC glow */}
+          <h2 
+            className="font-display font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[5.5rem] leading-[1.05] mb-6 md:mb-10 animate-fade-in"
+            style={{ 
+              animationDelay: "0.4s", 
+              animationFillMode: "both",
+              color: "#ffff00",
+              letterSpacing: "0.12em",
+              textShadow: `
+                0 0 10px #ffff00,
+                0 0 20px #ffff00,
+                0 0 40px rgba(255,255,0,0.6),
+                0 0 80px rgba(255,255,0,0.3),
+                2px 4px 30px rgba(0,0,0,0.8)
+              `,
+              animation: "neon-pulse 2s ease-in-out infinite, fade-in 0.8s ease-out 0.4s both"
+            }}
+          >
+            RENDO LE PERSONE RICONOSCIBILI
+          </h2>
+
+          {/* Subtext - Left aligned */}
+          <p 
+            className="font-serif italic text-base sm:text-lg md:text-xl text-[#b0b0b0] max-w-xl mb-8 md:mb-12 leading-relaxed animate-fade-in"
+            style={{ animationDelay: "0.6s", animationFillMode: "both" }}
+          >
+            Trasformo capi in identità personali. Ogni pezzo racconta una storia.
+          </p>
+
+          {/* CTA Button - Left aligned */}
+          <div 
+            className="animate-fade-in"
+            style={{ animationDelay: "0.8s", animationFillMode: "both" }}
+          >
+            <Button 
+              variant="hero" 
+              size="xl"
+              onClick={scrollToNext}
+              className="min-w-[280px]"
+              style={{
+                boxShadow: "0 0 30px hsl(60 100% 50% / 0.5), 0 10px 40px rgba(0,0,0,0.5)"
+              }}
+            >
+              Scopri Come Funziona
+            </Button>
+          </div>
         </div>
       </div>
 
       {/* Scroll indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-scroll-indicator"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-scroll-indicator z-20"
         aria-label="Scroll to next section"
       >
         <ChevronDown className="w-10 h-10" />
       </button>
 
-      {/* Bottom decorative line */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+      {/* Bottom decorative line - Cyan glow */}
+      <div 
+        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#00d4ff]"
+        style={{ boxShadow: "0 0 15px hsl(191 100% 50% / 0.5), 0 0 30px hsl(191 100% 50% / 0.3)" }}
+      />
     </section>
   );
 };

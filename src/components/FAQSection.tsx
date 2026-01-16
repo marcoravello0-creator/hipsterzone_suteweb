@@ -65,33 +65,62 @@ const FAQSection = () => {
     <section 
       ref={sectionRef}
       id="faq" 
-      className="section-padding bg-[#1a1a1a]"
+      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
     >
-      <div className="max-w-3xl mx-auto">
+      {/* Magenta accent line on left */}
+      <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#ff00aa]/30" />
+
+      {/* Subtle pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.015]"
+        style={{
+          backgroundImage: `
+            linear-gradient(hsl(320 100% 50% / 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(320 100% 50% / 0.5) 1px, transparent 1px)
+          `,
+          backgroundSize: "70px 70px"
+        }}
+      />
+
+      <div className="max-w-3xl mx-auto relative z-10">
         {/* Section header */}
-        <div className={`text-center mb-12 transition-all duration-700 ${
+        <div className={`text-center mb-14 transition-all duration-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
-          <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            DOMANDE <span className="text-neon-cyan">FREQUENTI</span>
+          <h2 
+            className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4"
+            style={{ textShadow: "2px 4px 20px rgba(0,0,0,0.5)" }}
+          >
+            DOMANDE <span 
+              style={{ 
+                color: "#00d4ff",
+                textShadow: "0 0 20px hsl(191 100% 50% / 0.6), 0 0 40px hsl(191 100% 50% / 0.3)"
+              }}
+            >FREQUENTI</span>
           </h2>
           <p className="text-muted-foreground text-lg">
             Tutto quello che devi sapere
           </p>
         </div>
 
-        {/* FAQ Accordion - SHARP corners */}
+        {/* FAQ Accordion - PREMIUM styling */}
         <Accordion type="single" collapsible className="space-y-4">
           {faqs.map((faq, index) => (
             <AccordionItem
               key={index}
               value={`item-${index}`}
-              className={`border-2 border-[#0f2f2f] bg-[#1a1a1a] data-[state=open]:border-primary data-[state=open]:shadow-[0_0_20px_hsl(60,100%,50%,0.2)] transition-all duration-300 ${
+              className={`border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 data-[state=open]:border-primary transition-all duration-300 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
-              style={{ transitionDelay: `${0.1 * (index + 1)}s` }}
+              style={{ 
+                transitionDelay: `${0.1 * (index + 1)}s`,
+                boxShadow: "0 5px 25px rgba(0,0,0,0.4)"
+              }}
             >
-              <AccordionTrigger className="px-6 py-5 font-display font-bold text-left text-foreground hover:text-primary hover:no-underline [&>svg]:text-primary [&>svg]:w-6 [&>svg]:h-6">
+              <AccordionTrigger 
+                className="px-6 py-5 font-display font-bold text-left text-foreground hover:text-primary hover:no-underline [&>svg]:text-primary [&>svg]:w-6 [&>svg]:h-6 [&[data-state=open]]:text-primary"
+                style={{ textShadow: "1px 1px 5px rgba(0,0,0,0.3)" }}
+              >
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="px-6 pb-6">
@@ -103,6 +132,7 @@ const FAQSection = () => {
                     variant="neonOutline" 
                     size="sm"
                     onClick={() => window.open(faq.ctaLink, "_blank")}
+                    style={{ boxShadow: "0 3px 15px rgba(0,0,0,0.3)" }}
                   >
                     {faq.cta}
                   </Button>

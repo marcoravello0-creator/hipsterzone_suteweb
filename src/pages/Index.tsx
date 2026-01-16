@@ -1,3 +1,4 @@
+import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import SocialProofSection from "@/components/SocialProofSection";
 import TransformationSection from "@/components/TransformationSection";
@@ -11,6 +12,7 @@ import Footer from "@/components/Footer";
 const Index = () => {
   return (
     <main className="min-h-screen bg-[#1a1a1a] overflow-x-hidden">
+      <Header />
       <HeroSection />
       <SocialProofSection />
       <TransformationSection />

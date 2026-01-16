@@ -152,31 +152,70 @@ const GallerySection = () => {
     ? galleryItems 
     : galleryItems.filter(item => item.category === selectedCategory);
 
+  // Staggered grid layout
+  const getItemStyle = (index: number) => {
+    const patterns = [
+      { marginTop: "0" },
+      { marginTop: "40px" },
+      { marginTop: "20px" },
+      { marginTop: "60px" },
+      { marginTop: "10px" },
+      { marginTop: "50px" },
+      { marginTop: "30px" },
+      { marginTop: "0" },
+      { marginTop: "45px" },
+    ];
+    return patterns[index % patterns.length];
+  };
+
   return (
     <section 
       ref={sectionRef}
       id="gallery" 
-      className="section-padding bg-[#1a1a1a] bg-grid-pattern relative overflow-hidden"
+      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
     >
-      {/* Decorative glows */}
-      <div className="absolute top-1/4 left-0 w-64 h-64 bg-accent/10 blur-[150px]" />
-      <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-secondary/10 blur-[150px]" />
+      {/* Background pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `
+            linear-gradient(hsl(191 100% 50% / 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(191 100% 50% / 0.5) 1px, transparent 1px)
+          `,
+          backgroundSize: "50px 50px"
+        }}
+      />
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      {/* Magenta accent line */}
+      <div className="absolute left-0 top-[20%] bottom-[20%] w-[4px] bg-gradient-to-b from-transparent via-[#ff00aa]/60 to-transparent" />
+
+      {/* Decorative glows */}
+      <div className="absolute top-1/4 left-0 w-80 h-80 bg-accent/10 blur-[180px]" />
+      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-secondary/10 blur-[180px]" />
+
+      <div className="max-w-7xl mx-auto relative z-10">
         {/* Section header */}
         <div className={`text-center mb-12 transition-all duration-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
-          <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
-            LA <span className="text-neon-magenta">GALLERIA</span>
+          <h2 
+            className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4"
+            style={{ textShadow: "2px 4px 20px rgba(0,0,0,0.5)" }}
+          >
+            LA <span 
+              style={{ 
+                color: "#ff00aa",
+                textShadow: "0 0 20px hsl(320 100% 50% / 0.6), 0 0 40px hsl(320 100% 50% / 0.3)"
+              }}
+            >GALLERIA</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Ogni pezzo racconta una storia. Clicca per scoprire il processo.
           </p>
         </div>
 
-        {/* Filter buttons - SHARP corners */}
-        <div className={`flex flex-wrap justify-center gap-3 mb-12 transition-all duration-700 delay-100 ${
+        {/* Filter buttons - PREMIUM styling */}
+        <div className={`flex flex-wrap justify-center gap-3 mb-14 transition-all duration-700 delay-100 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
           {categories.map((cat) => (
@@ -185,27 +224,40 @@ const GallerySection = () => {
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-6 py-3 font-display font-bold text-sm tracking-wider transition-all duration-300 border-2 ${
                 selectedCategory === cat.id
-                  ? "bg-primary text-primary-foreground border-primary shadow-[0_0_20px_hsl(60,100%,50%,0.4)]"
-                  : "bg-transparent text-foreground border-[#0f2f2f] hover:border-secondary hover:text-secondary hover:shadow-[0_0_15px_hsl(191,100%,50%,0.3)]"
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-transparent text-foreground border-[#0f2f2f] hover:border-secondary hover:text-secondary"
               }`}
+              style={selectedCategory === cat.id ? {
+                boxShadow: "0 0 25px hsl(60 100% 50% / 0.5), 0 5px 20px rgba(0,0,0,0.4)"
+              } : {}}
             >
               {cat.label}
             </button>
           ))}
         </div>
 
-        {/* Gallery grid - 3x3 with SHARP frames */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Gallery grid - STAGGERED layout for visual interest */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {filteredItems.map((item, index) => (
             <button
               key={item.id}
               onClick={() => setSelectedItem(item)}
-              className={`group relative aspect-square overflow-hidden border-2 border-[#0f2f2f] bg-[#0f2f2f] transition-all duration-500 hover:border-secondary hover:-translate-y-2 hover:shadow-[0_0_30px_hsl(191,100%,50%,0.4)] ${
+              className={`group relative aspect-[4/5] overflow-hidden border-4 border-[#0f2f2f] bg-[#0f2f2f] transition-all duration-500 hover:border-[#00d4ff] hover:-translate-y-3 ${
                 index % 3 === 1 ? "diagonal-cut-small" : ""
               } ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
-              style={{ transitionDelay: `${0.1 * (index + 1)}s` }}
+              style={{ 
+                transitionDelay: `${0.08 * (index + 1)}s`,
+                ...(window.innerWidth >= 1024 ? getItemStyle(index) : {}),
+                boxShadow: "0 10px 40px rgba(0,0,0,0.5)"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = "0 20px 60px rgba(0,0,0,0.6), 0 0 50px hsl(191 100% 50% / 0.4)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.5)";
+              }}
             >
               {/* Image */}
               <img
@@ -216,17 +268,20 @@ const GallerySection = () => {
               />
 
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/40 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/30 to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300" />
 
               {/* Neon border glow on hover */}
               <div 
-                className="absolute inset-0 border-2 border-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ boxShadow: "inset 0 0 40px hsl(191 100% 50% / 0.3)" }}
+                className="absolute inset-0 border-4 border-[#00d4ff] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                style={{ boxShadow: "inset 0 0 60px hsl(191 100% 50% / 0.3)" }}
               />
 
               {/* Title overlay */}
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-display font-bold text-xl text-foreground mb-1 group-hover:text-secondary transition-colors">
+                <h3 
+                  className="font-display font-bold text-xl text-foreground mb-1 group-hover:text-[#00d4ff] transition-colors"
+                  style={{ textShadow: "2px 2px 10px rgba(0,0,0,0.8)" }}
+                >
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground capitalize font-display tracking-wide">
@@ -234,24 +289,31 @@ const GallerySection = () => {
                 </p>
               </div>
 
-              {/* Click indicator - SHARP */}
-              <div className="absolute top-4 right-4 w-10 h-10 border-2 border-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-[#1a1a1a]/80">
-                <span className="text-foreground text-xl font-bold">+</span>
+              {/* Click indicator - corner accent */}
+              <div className="absolute top-0 right-0 w-16 h-16 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                <div className="absolute top-4 right-4 w-10 h-10 border-2 border-foreground flex items-center justify-center bg-[#1a1a1a]/90">
+                  <span className="text-foreground text-xl font-bold">+</span>
+                </div>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Story Modal - SHARP corners */}
+      {/* Story Modal - PREMIUM with dramatic backdrop */}
       <Dialog open={!!selectedItem} onOpenChange={() => setSelectedItem(null)}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-[#1a1a1a] border-2 border-[#0f2f2f] p-0">
+        <DialogContent 
+          className="max-w-3xl max-h-[90vh] overflow-y-auto bg-[#1a1a1a] border-4 border-[#0f2f2f] p-0"
+          style={{
+            boxShadow: "0 0 100px rgba(0,0,0,0.9), 0 0 60px hsl(191 100% 50% / 0.2)"
+          }}
+        >
           {selectedItem && (
             <div className="relative">
-              {/* Close button - SHARP */}
+              {/* Close button */}
               <button
                 onClick={() => setSelectedItem(null)}
-                className="absolute top-4 right-4 z-50 w-12 h-12 flex items-center justify-center bg-[#1a1a1a] border-2 border-[#0f2f2f] hover:border-primary hover:shadow-[0_0_15px_hsl(60,100%,50%,0.4)] transition-all"
+                className="absolute top-4 right-4 z-50 w-12 h-12 flex items-center justify-center bg-[#1a1a1a] border-2 border-[#0f2f2f] hover:border-primary hover:shadow-[0_0_20px_hsl(60,100%,50%,0.5)] transition-all"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -263,25 +325,37 @@ const GallerySection = () => {
                   alt={selectedItem.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/30 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/20 to-transparent" />
               </div>
 
               {/* Content */}
               <div className="p-8 space-y-8">
                 {/* Title */}
                 <div>
-                  <h3 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-2">
+                  <h3 
+                    className="font-display font-bold text-3xl md:text-4xl text-foreground mb-2"
+                    style={{ textShadow: "2px 2px 15px rgba(0,0,0,0.5)" }}
+                  >
                     {selectedItem.title}
                   </h3>
-                  <p className="text-secondary font-display text-sm uppercase tracking-[0.15em]">
+                  <p 
+                    className="font-display text-sm uppercase tracking-[0.15em]"
+                    style={{ 
+                      color: "#00d4ff",
+                      textShadow: "0 0 10px hsl(191 100% 50% / 0.5)"
+                    }}
+                  >
                     {selectedItem.category}
                   </p>
                 </div>
 
                 {/* LA STORIA section */}
                 <div className="space-y-6">
-                  <h4 className="font-display font-bold text-xl text-foreground border-b-2 border-[#0f2f2f] pb-2">
-                    LA STORIA
+                  <h4 
+                    className="font-display font-bold text-xl text-foreground border-b-2 border-[#0f2f2f] pb-2"
+                    style={{ textShadow: "0 0 10px rgba(255,255,0,0.3)" }}
+                  >
+                    LA <span style={{ color: "#ffff00" }}>STORIA</span>
                   </h4>
 
                   {/* Client */}
@@ -289,7 +363,12 @@ const GallerySection = () => {
                     <p className="font-display font-bold text-xs text-muted-foreground mb-1 uppercase tracking-wider">
                       Cliente
                     </p>
-                    <p className="text-foreground text-lg">{selectedItem.client}</p>
+                    <p 
+                      className="text-foreground text-lg"
+                      style={{ color: "#ffff00", textShadow: "0 0 8px hsl(60 100% 50% / 0.4)" }}
+                    >
+                      {selectedItem.client}
+                    </p>
                   </div>
 
                   {/* Request */}
@@ -312,24 +391,33 @@ const GallerySection = () => {
                     </p>
                   </div>
 
-                  {/* Declaration */}
-                  <div className="bg-[#0f2f2f] p-6 border-2 border-[#0f2f2f]">
+                  {/* Declaration - highlighted */}
+                  <div 
+                    className="bg-[#0f2f2f] p-6 border-2 border-[#0f2f2f]"
+                    style={{ boxShadow: "inset 0 0 30px rgba(0,212,255,0.05)" }}
+                  >
                     <p className="font-display font-bold text-xs text-muted-foreground mb-3 uppercase tracking-wider">
                       La Dichiarazione
                     </p>
-                    <blockquote className="text-foreground font-serif italic text-xl leading-relaxed">
+                    <blockquote 
+                      className="text-foreground font-serif italic text-xl leading-relaxed"
+                      style={{ textShadow: "0 0 15px rgba(255,255,255,0.1)" }}
+                    >
                       "{selectedItem.declaration}"
                     </blockquote>
                   </div>
                 </div>
 
-                {/* CTA - yellow button */}
+                {/* CTA - yellow button with glow */}
                 <div className="pt-4">
                   <Button 
                     variant="hero" 
                     size="lg" 
                     className="w-full"
                     onClick={() => window.open("https://wa.me/393465296610?text=Ciao!%20Ho%20visto%20" + selectedItem.title + "%20nella%20galleria%20e%20vorrei%20uno%20simile!", "_blank")}
+                    style={{
+                      boxShadow: "0 0 30px hsl(60 100% 50% / 0.5), 0 10px 40px rgba(0,0,0,0.5)"
+                    }}
                   >
                     VUOI UNO COME QUESTO?
                   </Button>
