@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { X } from "lucide-react";
 
 // Gallery images
@@ -128,16 +128,45 @@ const categories = [
 const GallerySection = () => {
   const [selectedCategory, setSelectedCategory] = useState("tutti");
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   const filteredItems = selectedCategory === "tutti" 
     ? galleryItems 
     : galleryItems.filter(item => item.category === selectedCategory);
 
   return (
-    <section id="gallery" className="section-padding bg-background bg-grid-pattern">
-      <div className="max-w-6xl mx-auto">
+    <section 
+      ref={sectionRef}
+      id="gallery" 
+      className="section-padding bg-[#1a1a1a] bg-grid-pattern relative overflow-hidden"
+    >
+      {/* Decorative glows */}
+      <div className="absolute top-1/4 left-0 w-64 h-64 bg-accent/10 blur-[150px]" />
+      <div className="absolute bottom-1/4 right-0 w-64 h-64 bg-secondary/10 blur-[150px]" />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         {/* Section header */}
-        <div className="text-center mb-12">
+        <div className={`text-center mb-12 transition-all duration-700 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
           <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4">
             LA <span className="text-neon-magenta">GALLERIA</span>
           </h2>
@@ -146,16 +175,18 @@ const GallerySection = () => {
           </p>
         </div>
 
-        {/* Filter buttons */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        {/* Filter buttons - SHARP corners */}
+        <div className={`flex flex-wrap justify-center gap-3 mb-12 transition-all duration-700 delay-100 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}>
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
               className={`px-6 py-3 font-display font-bold text-sm tracking-wider transition-all duration-300 border-2 ${
                 selectedCategory === cat.id
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-transparent text-foreground border-border hover:border-secondary hover:text-secondary"
+                  ? "bg-primary text-primary-foreground border-primary shadow-[0_0_20px_hsl(60,100%,50%,0.4)]"
+                  : "bg-transparent text-foreground border-[#0f2f2f] hover:border-secondary hover:text-secondary hover:shadow-[0_0_15px_hsl(191,100%,50%,0.3)]"
               }`}
             >
               {cat.label}
@@ -163,19 +194,18 @@ const GallerySection = () => {
           ))}
         </div>
 
-        {/* Gallery grid */}
+        {/* Gallery grid - 3x3 with SHARP frames */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredItems.map((item, index) => (
             <button
               key={item.id}
               onClick={() => setSelectedItem(item)}
-              className={`group relative aspect-square overflow-hidden border-2 border-border bg-card transition-all duration-500 hover:border-secondary hover:-translate-y-2 opacity-0 animate-fade-in ${
-                index % 3 === 1 ? "diagonal-cut" : ""
+              className={`group relative aspect-square overflow-hidden border-2 border-[#0f2f2f] bg-[#0f2f2f] transition-all duration-500 hover:border-secondary hover:-translate-y-2 hover:shadow-[0_0_30px_hsl(191,100%,50%,0.4)] ${
+                index % 3 === 1 ? "diagonal-cut-small" : ""
+              } ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
-              style={{ 
-                animationDelay: `${0.1 * (index + 1)}s`,
-                animationFillMode: "both"
-              }}
+              style={{ transitionDelay: `${0.1 * (index + 1)}s` }}
             >
               {/* Image */}
               <img
@@ -185,45 +215,45 @@ const GallerySection = () => {
                 loading="lazy"
               />
 
-              {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/40 to-transparent opacity-70 group-hover:opacity-90 transition-opacity duration-300" />
 
               {/* Neon border glow on hover */}
               <div 
                 className="absolute inset-0 border-2 border-secondary opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{ boxShadow: "inset 0 0 30px hsl(var(--neon-cyan) / 0.3)" }}
+                style={{ boxShadow: "inset 0 0 40px hsl(191 100% 50% / 0.3)" }}
               />
 
               {/* Title overlay */}
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <h3 className="font-display font-bold text-lg text-foreground mb-1 group-hover:text-secondary transition-colors">
+                <h3 className="font-display font-bold text-xl text-foreground mb-1 group-hover:text-secondary transition-colors">
                   {item.title}
                 </h3>
-                <p className="text-sm text-muted-foreground capitalize">
+                <p className="text-sm text-muted-foreground capitalize font-display tracking-wide">
                   {item.category}
                 </p>
               </div>
 
-              {/* Click indicator */}
-              <div className="absolute top-4 right-4 w-8 h-8 border-2 border-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-foreground text-lg">+</span>
+              {/* Click indicator - SHARP */}
+              <div className="absolute top-4 right-4 w-10 h-10 border-2 border-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-[#1a1a1a]/80">
+                <span className="text-foreground text-xl font-bold">+</span>
               </div>
             </button>
           ))}
         </div>
       </div>
 
-      {/* Story Modal */}
+      {/* Story Modal - SHARP corners */}
       <Dialog open={!!selectedItem} onOpenChange={() => setSelectedItem(null)}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-background border-2 border-border p-0">
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-[#1a1a1a] border-2 border-[#0f2f2f] p-0">
           {selectedItem && (
-            <>
-              {/* Close button */}
+            <div className="relative">
+              {/* Close button - SHARP */}
               <button
                 onClick={() => setSelectedItem(null)}
-                className="absolute top-4 right-4 z-50 w-10 h-10 flex items-center justify-center bg-background border-2 border-border hover:border-primary transition-colors"
+                className="absolute top-4 right-4 z-50 w-12 h-12 flex items-center justify-center bg-[#1a1a1a] border-2 border-[#0f2f2f] hover:border-primary hover:shadow-[0_0_15px_hsl(60,100%,50%,0.4)] transition-all"
               >
-                <X className="w-5 h-5" />
+                <X className="w-6 h-6" />
               </button>
 
               {/* Hero image */}
@@ -233,74 +263,79 @@ const GallerySection = () => {
                   alt={selectedItem.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a1a] via-[#1a1a1a]/30 to-transparent" />
               </div>
 
               {/* Content */}
               <div className="p-8 space-y-8">
-                <DialogHeader>
-                  <DialogTitle className="font-display font-bold text-3xl text-foreground">
+                {/* Title */}
+                <div>
+                  <h3 className="font-display font-bold text-3xl md:text-4xl text-foreground mb-2">
                     {selectedItem.title}
-                  </DialogTitle>
-                  <p className="text-secondary font-display text-sm uppercase tracking-wider">
+                  </h3>
+                  <p className="text-secondary font-display text-sm uppercase tracking-[0.15em]">
                     {selectedItem.category}
                   </p>
-                </DialogHeader>
+                </div>
 
-                {/* Story sections */}
+                {/* LA STORIA section */}
                 <div className="space-y-6">
+                  <h4 className="font-display font-bold text-xl text-foreground border-b-2 border-[#0f2f2f] pb-2">
+                    LA STORIA
+                  </h4>
+
                   {/* Client */}
                   <div className="border-l-4 border-primary pl-4">
-                    <h4 className="font-display font-bold text-sm text-muted-foreground mb-1 uppercase tracking-wider">
+                    <p className="font-display font-bold text-xs text-muted-foreground mb-1 uppercase tracking-wider">
                       Cliente
-                    </h4>
-                    <p className="text-foreground">{selectedItem.client}</p>
+                    </p>
+                    <p className="text-foreground text-lg">{selectedItem.client}</p>
                   </div>
 
                   {/* Request */}
                   <div className="border-l-4 border-secondary pl-4">
-                    <h4 className="font-display font-bold text-sm text-muted-foreground mb-1 uppercase tracking-wider">
+                    <p className="font-display font-bold text-xs text-muted-foreground mb-1 uppercase tracking-wider">
                       La Richiesta
-                    </h4>
-                    <p className="text-foreground font-serif italic">
+                    </p>
+                    <p className="text-foreground font-serif italic text-lg">
                       "{selectedItem.request}"
                     </p>
                   </div>
 
                   {/* Transformation */}
                   <div className="border-l-4 border-accent pl-4">
-                    <h4 className="font-display font-bold text-sm text-muted-foreground mb-1 uppercase tracking-wider">
+                    <p className="font-display font-bold text-xs text-muted-foreground mb-1 uppercase tracking-wider">
                       La Trasformazione
-                    </h4>
+                    </p>
                     <p className="text-muted-foreground leading-relaxed">
                       {selectedItem.transformation}
                     </p>
                   </div>
 
                   {/* Declaration */}
-                  <div className="bg-card p-6 border-2 border-border">
-                    <h4 className="font-display font-bold text-sm text-muted-foreground mb-2 uppercase tracking-wider">
+                  <div className="bg-[#0f2f2f] p-6 border-2 border-[#0f2f2f]">
+                    <p className="font-display font-bold text-xs text-muted-foreground mb-3 uppercase tracking-wider">
                       La Dichiarazione
-                    </h4>
-                    <blockquote className="text-foreground font-serif italic text-lg">
+                    </p>
+                    <blockquote className="text-foreground font-serif italic text-xl leading-relaxed">
                       "{selectedItem.declaration}"
                     </blockquote>
                   </div>
                 </div>
 
-                {/* CTA */}
+                {/* CTA - yellow button */}
                 <div className="pt-4">
                   <Button 
                     variant="hero" 
                     size="lg" 
                     className="w-full"
-                    onClick={() => window.open("https://wa.me/393465296610", "_blank")}
+                    onClick={() => window.open("https://wa.me/393465296610?text=Ciao!%20Ho%20visto%20" + selectedItem.title + "%20nella%20galleria%20e%20vorrei%20uno%20simile!", "_blank")}
                   >
                     VUOI UNO COME QUESTO?
                   </Button>
                 </div>
               </div>
-            </>
+            </div>
           )}
         </DialogContent>
       </Dialog>

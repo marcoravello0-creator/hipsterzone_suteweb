@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-display font-bold tracking-wider ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 uppercase",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-display font-bold tracking-[0.1em] ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 uppercase",
   {
     variants: {
       variant: {
@@ -15,17 +15,17 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        // Hipster Zone custom variants - sharp corners, neon effects
-        neonYellow: "bg-primary text-primary-foreground hover:bg-[hsl(50,100%,45%)] hover:skew-x-[-3deg] hover:shadow-[0_0_30px_hsl(60,100%,50%,0.6)]",
-        neonCyan: "bg-secondary text-secondary-foreground hover:bg-secondary/80 hover:shadow-[0_0_30px_hsl(187,100%,50%,0.6)]",
-        neonOutline: "border-2 border-foreground bg-transparent text-foreground hover:border-secondary hover:text-secondary hover:shadow-[0_0_20px_hsl(187,100%,50%,0.5)] hover:skew-x-[-2deg]",
-        hero: "bg-primary text-primary-foreground text-base md:text-lg px-8 py-6 hover:bg-[hsl(50,100%,45%)] hover:skew-x-[-3deg] hover:shadow-[0_0_40px_hsl(60,100%,50%,0.7)]",
+        // Hipster Zone custom variants - SHARP corners, neon effects
+        neonYellow: "bg-primary text-primary-foreground border-0 hover:bg-[hsl(55,100%,45%)] hover:skew-x-[-3deg] hover:shadow-[0_0_30px_hsl(60,100%,50%,0.7)]",
+        neonCyan: "bg-secondary text-secondary-foreground border-0 hover:bg-secondary/80 hover:shadow-[0_0_30px_hsl(191,100%,50%,0.7)]",
+        neonOutline: "border-2 border-foreground bg-transparent text-foreground hover:border-primary hover:text-primary hover:shadow-[0_0_25px_hsl(60,100%,50%,0.5)] hover:skew-x-[-2deg]",
+        hero: "bg-primary text-primary-foreground text-base md:text-lg px-8 py-6 border-0 hover:bg-[hsl(55,100%,45%)] hover:skew-x-[-3deg] hover:shadow-[0_0_40px_hsl(60,100%,50%,0.8)]",
       },
       size: {
-        default: "h-10 px-6 py-2",
-        sm: "h-9 px-4 text-xs",
-        lg: "h-12 px-8 text-base",
-        xl: "h-14 px-10 text-lg",
+        default: "h-11 px-8 py-3",
+        sm: "h-9 px-5 text-xs",
+        lg: "h-12 px-10 text-base",
+        xl: "h-14 px-12 text-lg",
         icon: "h-10 w-10",
       },
     },
