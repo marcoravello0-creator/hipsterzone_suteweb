@@ -113,10 +113,13 @@ export const ArcaneOrb: React.FC<ArcaneOrbProps> = ({
       renderer.setPixelRatio(window.devicePixelRatio);
       camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
+      // Center mouse position on mobile for centered orb effect
+      const isMobile = window.innerWidth < 768;
+      
       uniforms = {
         resolution: { value: [window.innerWidth, window.innerHeight] },
         time: { value: 0.0 },
-        mouse: { value: [0.5, 0.5] },
+        mouse: { value: isMobile ? [0.5, 0.5] : [0.5, 0.5] },
         hue: { value: hue },
         speed: { value: speed },
         intensity: { value: intensity },
@@ -142,21 +145,32 @@ export const ArcaneOrb: React.FC<ArcaneOrbProps> = ({
     }
 
     function handleMouseMove(event: MouseEvent) {
-      uniforms.mouse.value = [
-        event.clientX / window.innerWidth,
-        1.0 - event.clientY / window.innerHeight,
-      ];
+      // Keep centered on mobile, follow mouse on desktop
+      const isMobile = window.innerWidth < 768;
+      if (!isMobile) {
+        uniforms.mouse.value = [
+          event.clientX / window.innerWidth,
+          1.0 - event.clientY / window.innerHeight,
+        ];
+      }
+    }
+    
+    function handleTouchMove(event: TouchEvent) {
+      // Keep orb centered on touch devices
+      uniforms.mouse.value = [0.5, 0.5];
     }
 
     initScene();
     animate();
     window.addEventListener('resize', handleResize);
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchmove', handleTouchMove);
 
     return () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
       if (mesh) {
         scene.remove(mesh);
         mesh.geometry.dispose();
