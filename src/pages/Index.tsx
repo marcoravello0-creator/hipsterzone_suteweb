@@ -14,10 +14,10 @@ const Index = () => {
     <main className="min-h-screen bg-[#1a1a1a] overflow-x-hidden">
       <Header />
       <HeroSection />
-      <SocialProofSection />
       <TransformationSection />
       <ServicesSection />
       <GallerySection />
+      <SocialProofSection />
       <ProcessSection />
       <FAQSection />
       <FinalCTASection />
