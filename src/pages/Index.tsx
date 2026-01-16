@@ -2,6 +2,7 @@ import HeroSection from "@/components/HeroSection";
 import SocialProofSection from "@/components/SocialProofSection";
 import TransformationSection from "@/components/TransformationSection";
 import ServicesSection from "@/components/ServicesSection";
+import GallerySection from "@/components/GallerySection";
 import ProcessSection from "@/components/ProcessSection";
 import FAQSection from "@/components/FAQSection";
 import FinalCTASection from "@/components/FinalCTASection";
@@ -14,6 +15,7 @@ const Index = () => {
       <SocialProofSection />
       <TransformationSection />
       <ServicesSection />
+      <GallerySection />
       <ProcessSection />
       <FAQSection />
       <FinalCTASection />

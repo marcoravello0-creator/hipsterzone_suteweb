@@ -7,28 +7,28 @@ const steps = [
     number: "01",
     title: "CONDIVIDI LA TUA IDEA",
     description: "Scrivi su WhatsApp/DM la tua idea oppure porta il capo in store. Niente di formale, solo una chiacchierata.",
-    color: "neon-cyan",
+    color: "secondary",
   },
   {
     icon: Users,
     number: "02",
     title: "PARLIAMO DEI DETTAGLI",
     description: "Discutiamo il tuo vision: colori, ispirazioni, dettagli. Voglio capire chi sei, non fare quello che penso.",
-    color: "neon-magenta",
+    color: "accent",
   },
   {
     icon: Scissors,
     number: "03",
     title: "LA MAGIA ACCADE",
     description: "Trasformo il capo in quello che immagini. Tutto artigianale. Niente industriale. Solo mani e precisione.",
-    color: "neon-cyan",
+    color: "secondary",
   },
   {
     icon: CheckCircle,
     number: "04",
     title: "È TUTTO TUO",
     description: "Il pezzo finale è una dichiarazione. È solo tuo, per sempre. Quando lo indossi, il mondo sa chi sei.",
-    color: "neon-yellow",
+    color: "primary",
   },
 ];
 
@@ -36,8 +36,8 @@ const ProcessSection = () => {
   return (
     <section id="process" className="section-padding bg-background bg-grid-pattern relative overflow-hidden">
       {/* Decorative glow */}
-      <div className="absolute top-1/2 left-0 w-64 h-64 bg-neon-magenta/10 blur-[150px] -translate-y-1/2" />
-      <div className="absolute top-1/2 right-0 w-64 h-64 bg-neon-cyan/10 blur-[150px] -translate-y-1/2" />
+      <div className="absolute top-1/2 left-0 w-64 h-64 bg-accent/10 blur-[150px] -translate-y-1/2" />
+      <div className="absolute top-1/2 right-0 w-64 h-64 bg-secondary/10 blur-[150px] -translate-y-1/2" />
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Section header */}
@@ -62,10 +62,13 @@ const ProcessSection = () => {
             {steps.map((step, index) => (
               <div
                 key={step.number}
-                className={`relative flex items-start gap-8 md:gap-16 opacity-0 animate-slide-up ${
+                className={`relative flex items-start gap-8 md:gap-16 opacity-0 animate-fade-in ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
-                style={{ animationDelay: `${0.2 * (index + 1)}s` }}
+                style={{ 
+                  animationDelay: `${0.2 * (index + 1)}s`,
+                  animationFillMode: "both"
+                }}
               >
                 {/* Timeline dot */}
                 <div className="absolute left-8 md:left-1/2 w-4 h-4 bg-primary border-4 border-background md:-translate-x-1/2 z-10" />
@@ -102,7 +105,11 @@ const ProcessSection = () => {
 
         {/* Bottom CTA */}
         <div className="text-center mt-16 pt-8">
-          <Button variant="hero" size="xl">
+          <Button 
+            variant="hero" 
+            size="xl"
+            onClick={() => window.open("https://wa.me/393465296610", "_blank")}
+          >
             INIZIA IL TUO REWORK ORA
           </Button>
         </div>
