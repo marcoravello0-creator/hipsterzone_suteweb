@@ -7,32 +7,32 @@ const stats = [
     number: "1,318",
     title: "FOLLOWER",
     description: "Instagram",
-    glowClass: "group-hover:border-accent group-hover:shadow-[0_0_30px_hsl(320,100%,50%,0.5)]",
-    iconClass: "text-accent",
+    glowColor: "320 100% 50%", // magenta
+    borderClass: "hover:border-accent",
   },
   {
     icon: Star,
     number: "5.0",
     title: "STELLE",
     description: "Google Maps",
-    glowClass: "group-hover:border-primary group-hover:shadow-[0_0_30px_hsl(60,100%,50%,0.5)]",
-    iconClass: "text-primary",
+    glowColor: "60 100% 50%", // yellow
+    borderClass: "hover:border-primary",
   },
   {
     icon: Repeat,
     number: "50+",
     title: "REWORK REALIZZATI",
     description: "Pezzi unici",
-    glowClass: "group-hover:border-secondary group-hover:shadow-[0_0_30px_hsl(191,100%,50%,0.5)]",
-    iconClass: "text-secondary",
+    glowColor: "191 100% 50%", // cyan
+    borderClass: "hover:border-secondary",
   },
   {
     icon: Users,
     number: "∞",
     title: "COMUNITÀ ALTERNATIVA",
     description: "Barber • Tattoo • Artist • Band",
-    glowClass: "group-hover:border-secondary group-hover:shadow-[0_0_30px_hsl(191,100%,50%,0.5)]",
-    iconClass: "text-secondary",
+    glowColor: "191 100% 50%", // cyan
+    borderClass: "hover:border-secondary",
   },
 ];
 
@@ -61,27 +61,62 @@ const SocialProofSection = () => {
     <section 
       ref={sectionRef}
       id="social-proof" 
-      className="section-padding bg-[#1a1a1a]"
+      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
+      {/* Magenta accent line on left */}
+      <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#ff00aa]/40" />
+      
+      {/* Subtle grid pattern */}
+      <div 
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `
+            linear-gradient(hsl(191 100% 50% / 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(191 100% 50% / 0.5) 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 60px"
+        }}
+      />
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {stats.map((stat, index) => (
             <div
               key={stat.title}
-              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/80 backdrop-blur-sm p-8 text-center transition-all duration-500 hover:-translate-y-2 ${stat.glowClass} ${
+              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-8 text-center transition-all duration-500 hover:-translate-y-3 ${stat.borderClass} ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ 
                 transitionDelay: `${0.15 * index}s`,
+                boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.boxShadow = `0 15px 50px rgba(0,0,0,0.6), 0 0 40px hsl(${stat.glowColor} / 0.4)`;
+                e.currentTarget.style.borderLeftWidth = "4px";
+                e.currentTarget.style.borderLeftColor = `hsl(${stat.glowColor})`;
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.5)";
+                e.currentTarget.style.borderLeftWidth = "2px";
+                e.currentTarget.style.borderLeftColor = "";
               }}
             >
               {/* Icon with pulse animation */}
-              <div className={`inline-flex items-center justify-center w-14 h-14 mb-5 ${stat.iconClass} group-hover:animate-icon-pulse`}>
+              <div 
+                className="inline-flex items-center justify-center w-14 h-14 mb-5 group-hover:animate-icon-pulse transition-all duration-300"
+                style={{ color: `hsl(${stat.glowColor})` }}
+              >
                 <stat.icon className="w-12 h-12" strokeWidth={1.5} />
               </div>
 
-              {/* Number - large, colored */}
-              <div className={`font-display font-black text-4xl md:text-5xl ${stat.iconClass} mb-2`}>
+              {/* Number - large, with GLOW */}
+              <div 
+                className="font-display font-black text-4xl md:text-5xl mb-2 transition-all duration-300"
+                style={{ 
+                  color: `hsl(${stat.glowColor})`,
+                  textShadow: `0 0 20px hsl(${stat.glowColor} / 0.6), 0 0 40px hsl(${stat.glowColor} / 0.3)`
+                }}
+              >
                 {stat.number}
               </div>
 
