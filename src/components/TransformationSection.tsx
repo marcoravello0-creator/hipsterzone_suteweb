@@ -66,6 +66,7 @@ const TransformationSection = () => {
   return (
     <section 
       ref={sectionRef}
+      id="transformation"
       className="py-12 md:py-20 lg:py-28 px-4 md:px-10 lg:px-16 bg-[#1a1a1a] relative overflow-hidden"
     >
       {/* Background pattern - visible on mobile too */}
