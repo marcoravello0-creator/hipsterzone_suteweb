@@ -163,9 +163,9 @@
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
   }
 
-  /* Section spacing */
+  /* Section spacing - optimized for mobile */
   .section-padding {
-    @apply py-20 md:py-24 lg:py-32 px-6 md:px-10 lg:px-16;
+    @apply py-12 md:py-20 lg:py-28 px-4 md:px-10 lg:px-16;
   }
 
   /* Grid pattern background */

@@ -61,10 +61,10 @@ const SocialProofSection = () => {
     <section 
       ref={sectionRef}
       id="social-proof" 
-      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
+      className="py-12 md:py-20 lg:py-24 px-4 md:px-10 bg-[#1a1a1a] relative overflow-hidden"
     >
       {/* Magenta accent line on left */}
-      <div className="absolute left-0 top-0 bottom-0 w-[4px] bg-[#ff00aa]/40" />
+      <div className="absolute left-0 top-0 bottom-0 w-[3px] md:w-[4px] bg-[#ff00aa]/40" />
       
       {/* Subtle grid pattern */}
       <div 
@@ -79,54 +79,44 @@ const SocialProofSection = () => {
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           {stats.map((stat, index) => (
             <div
               key={stat.title}
-              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-8 text-center transition-all duration-500 hover:-translate-y-3 ${stat.borderClass} ${
+              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-4 md:p-8 text-center transition-all duration-500 hover:-translate-y-3 ${stat.borderClass} ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ 
-                transitionDelay: `${0.15 * index}s`,
-                boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = `0 15px 50px rgba(0,0,0,0.6), 0 0 40px hsl(${stat.glowColor} / 0.4)`;
-                e.currentTarget.style.borderLeftWidth = "4px";
-                e.currentTarget.style.borderLeftColor = `hsl(${stat.glowColor})`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.5)";
-                e.currentTarget.style.borderLeftWidth = "2px";
-                e.currentTarget.style.borderLeftColor = "";
+                transitionDelay: `${0.1 * index}s`,
+                boxShadow: "0 8px 30px rgba(0,0,0,0.4)",
               }}
             >
               {/* Icon with pulse animation */}
               <div 
-                className="inline-flex items-center justify-center w-14 h-14 mb-5 group-hover:animate-icon-pulse transition-all duration-300"
+                className="inline-flex items-center justify-center w-10 h-10 md:w-14 md:h-14 mb-3 md:mb-5 group-hover:animate-icon-pulse transition-all duration-300"
                 style={{ color: `hsl(${stat.glowColor})` }}
               >
-                <stat.icon className="w-12 h-12" strokeWidth={1.5} />
+                <stat.icon className="w-8 h-8 md:w-12 md:h-12" strokeWidth={1.5} />
               </div>
 
               {/* Number - large, with GLOW */}
               <div 
-                className="font-display font-black text-4xl md:text-5xl mb-2 transition-all duration-300"
+                className="font-display font-black text-2xl md:text-4xl lg:text-5xl mb-1 md:mb-2 transition-all duration-300"
                 style={{ 
                   color: `hsl(${stat.glowColor})`,
-                  textShadow: `0 0 20px hsl(${stat.glowColor} / 0.6), 0 0 40px hsl(${stat.glowColor} / 0.3)`
+                  textShadow: `0 0 15px hsl(${stat.glowColor} / 0.5), 0 0 30px hsl(${stat.glowColor} / 0.3)`
                 }}
               >
                 {stat.number}
               </div>
 
               {/* Title */}
-              <div className="font-display font-bold text-sm text-foreground tracking-wider mb-1">
+              <div className="font-display font-bold text-[10px] md:text-sm text-foreground tracking-wider mb-0.5 md:mb-1">
                 {stat.title}
               </div>
 
               {/* Description */}
-              <div className="text-sm text-muted-foreground">
+              <div className="text-[10px] md:text-sm text-muted-foreground">
                 {stat.description}
               </div>
             </div>
