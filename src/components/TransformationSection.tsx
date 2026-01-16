@@ -68,24 +68,28 @@ const TransformationSection = () => {
       ref={sectionRef}
       className="py-12 md:py-20 lg:py-28 px-4 md:px-10 lg:px-16 bg-[#1a1a1a] relative overflow-hidden"
     >
-      {/* Background pattern */}
+      {/* Background pattern - visible on mobile too */}
       <div 
-        className="absolute inset-0 opacity-[0.03] hidden md:block"
+        className="absolute inset-0 opacity-[0.02] md:opacity-[0.03]"
         style={{
           backgroundImage: `
             linear-gradient(45deg, hsl(191 100% 50% / 0.3) 1px, transparent 1px),
             linear-gradient(-45deg, hsl(191 100% 50% / 0.3) 1px, transparent 1px)
           `,
-          backgroundSize: "40px 40px"
+          backgroundSize: "30px 30px"
         }}
       />
 
-      {/* Cyan accent line on right - hidden on mobile */}
-      <div className="absolute right-0 top-[10%] bottom-[10%] w-[2px] bg-gradient-to-b from-transparent via-[#00d4ff]/50 to-transparent hidden md:block" />
+      {/* Cyan accent line on right - smaller on mobile */}
+      <div className="absolute right-0 top-[15%] bottom-[15%] w-[2px] bg-gradient-to-b from-transparent via-[#00d4ff]/40 to-transparent" />
+      
+      {/* Magenta accent line on left - mobile only */}
+      <div className="absolute left-0 top-[20%] bottom-[20%] w-[2px] md:w-[3px] bg-gradient-to-b from-transparent via-[#ff00aa]/40 to-transparent" />
 
-      {/* Decorative glows - smaller on mobile */}
-      <div className="absolute top-0 left-0 w-48 md:w-96 h-48 md:h-96 bg-secondary/15 blur-[120px] md:blur-[180px]" />
-      <div className="absolute bottom-0 right-0 w-48 md:w-96 h-48 md:h-96 bg-accent/15 blur-[120px] md:blur-[180px]" />
+      {/* Decorative glows - visible on mobile */}
+      <div className="absolute top-0 left-0 w-40 md:w-96 h-40 md:h-96 bg-secondary/20 blur-[80px] md:blur-[180px]" />
+      <div className="absolute bottom-0 right-0 w-40 md:w-96 h-40 md:h-96 bg-accent/20 blur-[80px] md:blur-[180px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] md:w-[400px] h-[200px] md:h-[400px] bg-[#ffff00]/5 blur-[100px] md:blur-[200px]" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* RESPONSIVE layout */}
@@ -163,10 +167,15 @@ const TransformationSection = () => {
               ))}
             </div>
             
-            {/* Decorative accent - hidden on mobile */}
+            {/* Decorative accent - visible on mobile too */}
             <div 
-              className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-primary -z-10 hidden md:block"
-              style={{ boxShadow: "0 0 20px hsl(60 100% 50% / 0.2)" }}
+              className="absolute -bottom-3 -right-3 md:-bottom-6 md:-right-6 w-16 md:w-32 h-16 md:h-32 border-2 border-primary -z-10"
+              style={{ boxShadow: "0 0 15px hsl(60 100% 50% / 0.3)" }}
+            />
+            {/* Second decorative frame */}
+            <div 
+              className="absolute -top-2 -left-2 md:-top-4 md:-left-4 w-12 md:w-24 h-12 md:h-24 border-2 border-[#00d4ff]/50 -z-10"
+              style={{ boxShadow: "0 0 10px hsl(191 100% 50% / 0.2)" }}
             />
           </div>
 
