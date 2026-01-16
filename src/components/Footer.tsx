@@ -1,6 +1,11 @@
 import { Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { LocationMap } from "@/components/ui/expand-map";
 
 const Footer = () => {
+  const openGoogleMaps = () => {
+    window.open("https://maps.google.com/?q=Via+Fratelli+Melillo+1C,+Conversano,+BA,+Italy", "_blank");
+  };
+
   return (
     <footer className="bg-[#0f2f2f] border-t-2 border-[#00d4ff]/30 py-16 px-6 relative overflow-hidden">
       {/* Geometric accent */}
@@ -20,7 +25,7 @@ const Footer = () => {
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand - Left */}
           <div>
             <div 
@@ -89,7 +94,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Location - Right */}
+          {/* Address - Info */}
           <div>
             <h4 className="font-display font-bold text-foreground mb-6 tracking-wider text-sm">
               LO STORE
@@ -107,6 +112,18 @@ const Footer = () => {
                 Italia
               </span>
             </a>
+          </div>
+
+          {/* Interactive Map */}
+          <div>
+            <h4 className="font-display font-bold text-foreground mb-6 tracking-wider text-sm">
+              DOVE SIAMO
+            </h4>
+            <LocationMap 
+              location="Conversano, BA"
+              coordinates="40.9692° N, 17.1114° E"
+              onOpenMaps={openGoogleMaps}
+            />
           </div>
         </div>
 
