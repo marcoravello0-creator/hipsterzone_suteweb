@@ -66,29 +66,41 @@ const SocialProofSection = () => {
       {/* Magenta accent line on left */}
       <div className="absolute left-0 top-0 bottom-0 w-[3px] md:w-[4px] bg-[#ff00aa]/40" />
       
+      {/* Decorative neon glow - visible on mobile */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-[#ff00aa]/10 blur-[100px] md:blur-[150px]" />
+      <div className="absolute bottom-0 right-0 w-[150px] md:w-[300px] h-[150px] md:h-[300px] bg-[#00d4ff]/10 blur-[80px] md:blur-[120px]" />
+      
       {/* Subtle grid pattern */}
       <div 
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage: `
             linear-gradient(hsl(191 100% 50% / 0.5) 1px, transparent 1px),
             linear-gradient(90deg, hsl(191 100% 50% / 0.5) 1px, transparent 1px)
           `,
-          backgroundSize: "60px 60px"
+          backgroundSize: "40px 40px"
         }}
       />
 
       <div className="max-w-6xl mx-auto relative z-10">
+        {/* Section title for context */}
+        <h3 
+          className="font-display font-bold text-lg md:text-2xl text-center mb-6 md:mb-10 text-foreground"
+          style={{ textShadow: "2px 4px 15px rgba(0,0,0,0.5)" }}
+        >
+          NUMERI CHE <span style={{ color: "#ffff00", textShadow: "0 0 15px hsl(60 100% 50% / 0.5)" }}>PARLANO</span>
+        </h3>
+        
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
           {stats.map((stat, index) => (
             <div
               key={stat.title}
-              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-4 md:p-8 text-center transition-all duration-500 hover:-translate-y-3 ${stat.borderClass} ${
+              className={`group border-2 border-[#0f2f2f] bg-[#0f2f2f]/50 backdrop-blur-sm p-4 md:p-8 text-center transition-all duration-500 hover:-translate-y-3 ${stat.borderClass} ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ 
                 transitionDelay: `${0.1 * index}s`,
-                boxShadow: "0 8px 30px rgba(0,0,0,0.4)",
+                boxShadow: "0 8px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05)",
               }}
             >
               {/* Icon with pulse animation */}

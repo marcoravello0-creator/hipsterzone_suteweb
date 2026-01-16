@@ -4,7 +4,7 @@ import heroBg from "@/assets/hero-bg.jpg";
 
 const HeroSection = () => {
   const scrollToNext = () => {
-    const nextSection = document.getElementById("social-proof");
+    const nextSection = document.getElementById("transformation");
     nextSection?.scrollIntoView({ behavior: "smooth" });
   };
 
