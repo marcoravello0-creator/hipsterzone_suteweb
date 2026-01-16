@@ -9,7 +9,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden pt-[60px] md:pt-[70px]">
+    <section id="hero" className="relative min-h-[85vh] md:min-h-screen flex items-end overflow-hidden pt-[60px] md:pt-[70px]">
       {/* Background image with layered overlays */}
       <div className="absolute inset-0">
         <img 
@@ -71,11 +71,11 @@ const HeroSection = () => {
       </div>
 
       {/* Content - ASYMMETRIC, LEFT aligned */}
-      <div className="relative z-10 w-full px-4 md:px-10 lg:px-16 pb-16 md:pb-32 max-w-[1400px]">
+      <div className="relative z-10 w-full px-4 md:px-10 lg:px-16 pb-8 md:pb-32 max-w-[1400px]">
         <div className="max-w-4xl">
           {/* H1 - Top left, with text stroke effect */}
           <h1 
-            className="font-display font-bold text-[1.5rem] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-3 md:mb-6 tracking-[0.08em] md:tracking-[0.15em] leading-[1.15] animate-fade-in"
+            className="font-display font-bold text-[1.75rem] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-2 md:mb-6 tracking-[0.06em] md:tracking-[0.15em] leading-[1.15] animate-fade-in"
             style={{ 
               animationDelay: "0.2s", 
               animationFillMode: "both",
@@ -88,7 +88,7 @@ const HeroSection = () => {
 
           {/* H2 - Yellow with DRAMATIC glow */}
           <h2 
-            className="font-display font-black text-[1.4rem] sm:text-2xl md:text-4xl lg:text-5xl xl:text-[5.5rem] leading-[1.1] mb-5 md:mb-10 animate-fade-in"
+            className="font-display font-black text-[1.6rem] sm:text-2xl md:text-4xl lg:text-5xl xl:text-[5.5rem] leading-[1.1] mb-4 md:mb-10 animate-fade-in"
             style={{ 
               animationDelay: "0.4s", 
               animationFillMode: "both",
@@ -109,7 +109,7 @@ const HeroSection = () => {
 
           {/* Subtext - Left aligned */}
           <p 
-            className="font-serif italic text-sm sm:text-base md:text-xl text-[#b0b0b0] max-w-md md:max-w-xl mb-6 md:mb-12 leading-relaxed animate-fade-in"
+            className="font-serif italic text-sm sm:text-base md:text-xl text-[#b0b0b0] max-w-md md:max-w-xl mb-5 md:mb-12 leading-relaxed animate-fade-in"
             style={{ animationDelay: "0.6s", animationFillMode: "both" }}
           >
             Trasformo capi in identità personali. Ogni pezzo racconta una storia.
@@ -124,7 +124,7 @@ const HeroSection = () => {
               variant="hero" 
               size="lg"
               onClick={scrollToNext}
-              className="w-full sm:w-auto min-w-0 sm:min-w-[280px] text-sm md:text-base py-5 md:py-6"
+              className="w-full sm:w-auto min-w-0 sm:min-w-[280px] text-sm md:text-base py-4 md:py-6"
               style={{
                 boxShadow: "0 0 30px hsl(60 100% 50% / 0.5), 0 10px 40px rgba(0,0,0,0.5)"
               }}

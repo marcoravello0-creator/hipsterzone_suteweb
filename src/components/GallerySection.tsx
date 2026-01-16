@@ -198,8 +198,8 @@ const GallerySection = () => {
           </p>
         </div>
 
-        {/* Filter buttons - scrollable on mobile */}
-        <div className={`flex justify-start md:justify-center gap-2 md:gap-3 mb-8 md:mb-14 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 transition-all duration-700 delay-100 ${
+        {/* Filter buttons - touch scrollable on mobile without scrollbar */}
+        <div className={`flex justify-start md:justify-center gap-2 md:gap-3 mb-8 md:mb-14 overflow-x-auto pb-2 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide transition-all duration-700 delay-100 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
           {categories.map((cat) => (
