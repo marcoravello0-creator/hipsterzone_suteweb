@@ -168,6 +168,15 @@
     @apply py-12 md:py-20 lg:py-28 px-4 md:px-10 lg:px-16;
   }
 
+  /* Hide scrollbar but keep touch scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Grid pattern background */
   .bg-grid-pattern {
     background-image: 
