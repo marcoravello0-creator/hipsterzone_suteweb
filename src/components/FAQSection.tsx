@@ -11,16 +11,19 @@ const faqs = [
     question: "Quanto costa?",
     answer: "Dipende dal rework. Un rework semplice da €50-150. Pezzi unici e complessi da €200+. Parliamo prima, niente sorprese. Ogni progetto è diverso.",
     cta: "Chiedimi il Prezzo",
+    ctaLink: "https://wa.me/393465296610?text=Ciao!%20Vorrei%20sapere%20il%20prezzo%20per%20un%20rework.",
   },
   {
     question: "Quanto tempo ci vuole?",
     answer: "1-2 settimane per rework semplici, fino a 1 mese per pezzi complessi. Se hai urgenza, parliamo e troviamo una soluzione.",
     cta: "Urgenza? Contattami",
+    ctaLink: "https://wa.me/393465296610?text=Ciao!%20Ho%20un%20rework%20urgente.",
   },
   {
     question: "Non so cosa chiedere, come funziona?",
     answer: "Perfetto. Vieni in store e guardiamo insieme il tuo capo e il tuo stile. O manda una foto del capo + una del tuo stile aesthetic, io propongo.",
     cta: "Prenota Consulenza Gratuita",
+    ctaLink: "https://wa.me/393465296610?text=Ciao!%20Vorrei%20prenotare%20una%20consulenza%20gratuita.",
   },
   {
     question: "È veramente unico e irripetibile?",
@@ -58,15 +61,19 @@ const FAQSection = () => {
               value={`item-${index}`}
               className="border-2 border-border bg-transparent data-[state=open]:border-primary transition-colors duration-300"
             >
-              <AccordionTrigger className="px-6 py-5 font-display font-bold text-left text-foreground hover:text-primary hover:no-underline">
+              <AccordionTrigger className="px-6 py-5 font-display font-bold text-left text-foreground hover:text-primary hover:no-underline [&>svg]:text-primary">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="px-6 pb-6">
                 <p className="text-muted-foreground leading-relaxed mb-4">
                   {faq.answer}
                 </p>
-                {faq.cta && (
-                  <Button variant="neonOutline" size="sm">
+                {faq.cta && faq.ctaLink && (
+                  <Button 
+                    variant="neonOutline" 
+                    size="sm"
+                    onClick={() => window.open(faq.ctaLink, "_blank")}
+                  >
                     {faq.cta}
                   </Button>
                 )}

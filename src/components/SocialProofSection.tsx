@@ -6,28 +6,28 @@ const stats = [
     number: "1,318",
     title: "FOLLOWER",
     description: "Instagram",
-    color: "neon-magenta",
+    glowColor: "neon-magenta",
   },
   {
     icon: Star,
     number: "5.0",
     title: "STELLE",
     description: "Google Maps",
-    color: "neon-yellow",
+    glowColor: "neon-yellow",
   },
   {
     icon: Repeat,
     number: "50+",
     title: "REWORK REALIZZATI",
     description: "Pezzi unici",
-    color: "neon-cyan",
+    glowColor: "neon-cyan",
   },
   {
     icon: Users,
     number: "∞",
     title: "COMUNITÀ ALTERNATIVA",
     description: "Barber • Tattoo • Artist • Band",
-    color: "neon-cyan",
+    glowColor: "neon-cyan",
   },
 ];
 
@@ -39,16 +39,19 @@ const SocialProofSection = () => {
           {stats.map((stat, index) => (
             <div
               key={stat.title}
-              className="group card-sharp p-8 text-center transition-all duration-300 hover:-translate-y-2 opacity-0 animate-slide-up"
-              style={{ animationDelay: `${0.1 * (index + 1)}s` }}
+              className="group card-sharp p-8 text-center transition-all duration-300 hover:-translate-y-2 opacity-0 animate-fade-in"
+              style={{ 
+                animationDelay: `${0.1 * (index + 1)}s`,
+                animationFillMode: "both"
+              }}
             >
               {/* Icon */}
-              <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 text-${stat.color} group-hover:scale-110 transition-transform`}>
+              <div className={`inline-flex items-center justify-center w-12 h-12 mb-4 text-${stat.glowColor} group-hover:scale-110 transition-transform`}>
                 <stat.icon className="w-10 h-10" strokeWidth={1.5} />
               </div>
 
               {/* Number */}
-              <div className={`font-display font-black text-4xl md:text-5xl text-${stat.color} mb-2`}>
+              <div className={`font-display font-black text-4xl md:text-5xl text-${stat.glowColor} mb-2`}>
                 {stat.number}
               </div>
 

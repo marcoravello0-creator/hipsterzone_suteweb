@@ -14,7 +14,7 @@ const services = [
     ],
     cta: "SCRIVIMI IL MIO REWORK",
     ctaVariant: "neonYellow" as const,
-    accentColor: "neon-cyan",
+    accentColor: "secondary",
   },
   {
     icon: Pencil,
@@ -28,7 +28,7 @@ const services = [
     ],
     cta: "PRENOTA BRIEFING GRATUITO",
     ctaVariant: "neonOutline" as const,
-    accentColor: "neon-magenta",
+    accentColor: "accent",
   },
   {
     icon: Link,
@@ -42,7 +42,7 @@ const services = [
     ],
     cta: "SCOPRI ACCESSORI",
     ctaVariant: "neonOutline" as const,
-    accentColor: "neon-cyan",
+    accentColor: "secondary",
   },
 ];
 
@@ -65,8 +65,11 @@ const ServicesSection = () => {
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="group card-sharp p-8 flex flex-col h-full transition-all duration-300 hover:-translate-y-2 opacity-0 animate-slide-up"
-              style={{ animationDelay: `${0.15 * (index + 1)}s` }}
+              className="group card-sharp p-8 flex flex-col h-full transition-all duration-300 hover:-translate-y-2 opacity-0 animate-fade-in"
+              style={{ 
+                animationDelay: `${0.15 * (index + 1)}s`,
+                animationFillMode: "both"
+              }}
             >
               {/* Icon */}
               <div className={`text-${service.accentColor} mb-6 group-hover:scale-110 transition-transform duration-300`}>
@@ -99,7 +102,11 @@ const ServicesSection = () => {
               </ul>
 
               {/* CTA */}
-              <Button variant={service.ctaVariant} className="w-full mt-auto">
+              <Button 
+                variant={service.ctaVariant} 
+                className="w-full mt-auto"
+                onClick={() => window.open("https://wa.me/393465296610", "_blank")}
+              >
                 {service.cta}
               </Button>
             </div>

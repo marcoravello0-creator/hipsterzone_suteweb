@@ -47,13 +47,13 @@ const Footer = () => {
               </li>
               <li>
                 <a 
-                  href="https://www.instagram.com/hipsterzone" 
+                  href="https://www.instagram.com/hipsterzone.conversano" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
-                  @hipsterzone
+                  @hipsterzone.conversano
                 </a>
               </li>
             </ul>
@@ -83,9 +83,9 @@ const Footer = () => {
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
-            © 2024 Hipster Zone. Tutti i diritti riservati.
+            © {new Date().getFullYear()} Hipster Zone. Tutti i diritti riservati.
           </p>
-          <p className="text-muted-foreground text-sm">
+          <p className="text-muted-foreground text-sm font-serif italic">
             Ogni pezzo è unico. Ogni lavoro è una presa di posizione.
           </p>
         </div>
