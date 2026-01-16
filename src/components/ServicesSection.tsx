@@ -37,7 +37,7 @@ const services = [
     icon: Link,
     title: "ACCESSORI",
     subtitle: "Dettagli che Parlano",
-    description: "Patch ricamati, cinturini custom, catene, dettagli in metallo. Piccoli dettagli che trasformano il capo e lo rendono solo tuo.",
+    description: "Patch ricamati, cinturini custom, catene, dettagli in metallo. Piccoli dettagli che trasformano il capo.",
     details: [
       "Tempo: 1-2 settimane",
       "Range: €20-150",
@@ -61,7 +61,7 @@ const ServicesSection = () => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
 
     if (sectionRef.current) {
@@ -75,11 +75,11 @@ const ServicesSection = () => {
     <section 
       ref={sectionRef}
       id="services" 
-      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
+      className="py-12 md:py-20 lg:py-28 px-4 md:px-10 bg-[#1a1a1a] relative overflow-hidden"
     >
-      {/* Background subtle pattern */}
+      {/* Background subtle pattern - hidden on mobile */}
       <div 
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.02] hidden md:block"
         style={{
           backgroundImage: `
             linear-gradient(hsl(320 100% 50% / 0.5) 1px, transparent 1px),
@@ -89,16 +89,16 @@ const ServicesSection = () => {
         }}
       />
 
-      {/* Decorative lines between sections */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-20 bg-gradient-to-b from-[#00d4ff] to-transparent" />
+      {/* Decorative line - hidden on mobile */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[2px] h-16 md:h-20 bg-gradient-to-b from-[#00d4ff] to-transparent hidden md:block" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section header */}
-        <div className={`text-center mb-16 transition-all duration-700 ${
+        <div className={`text-center mb-10 md:mb-16 transition-all duration-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
           <h2 
-            className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4"
+            className="font-display font-bold text-2xl md:text-4xl lg:text-5xl text-foreground mb-3 md:mb-4"
             style={{ textShadow: "2px 4px 20px rgba(0,0,0,0.5)" }}
           >
             COME <span 
@@ -108,41 +108,31 @@ const ServicesSection = () => {
               }}
             >FUNZIONA</span>
           </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-sm md:text-lg max-w-2xl mx-auto">
             Tre percorsi per trasformare la tua identità visiva
           </p>
         </div>
 
-        {/* Services grid - Equal width cards with PREMIUM styling */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Services grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
           {services.map((service, index) => (
             <div
               key={service.title}
-              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-4 ${
+              className={`group border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-5 md:p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-4 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
               }`}
               style={{ 
-                transitionDelay: `${0.15 * (index + 1)}s`,
-                boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = service.accentColor;
-                e.currentTarget.style.boxShadow = `0 20px 60px rgba(0,0,0,0.6), 0 0 50px hsl(${service.glowColor} / 0.4)`;
-                e.currentTarget.style.borderLeftWidth = "6px";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "#0f2f2f";
-                e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.5)";
-                e.currentTarget.style.borderLeftWidth = "2px";
+                transitionDelay: `${0.1 * (index + 1)}s`,
+                boxShadow: "0 8px 30px rgba(0,0,0,0.4)",
               }}
             >
               {/* Icon with glow */}
               <div 
-                className="mb-6 group-hover:animate-icon-pulse transition-all duration-300"
+                className="mb-4 md:mb-6 group-hover:animate-icon-pulse transition-all duration-300"
                 style={{ color: service.accentColor }}
               >
                 <service.icon 
-                  className="w-16 h-16" 
+                  className="w-10 h-10 md:w-16 md:h-16" 
                   strokeWidth={1.5}
                   style={{
                     filter: `drop-shadow(0 0 10px ${service.accentColor}40)`
@@ -150,38 +140,27 @@ const ServicesSection = () => {
                 />
               </div>
 
-              {/* Title with glow on hover */}
-              <h3 
-                className="font-display font-bold text-2xl text-foreground mb-2 transition-all duration-300 group-hover:text-opacity-100"
-                style={{
-                  textShadow: "none"
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.textShadow = `0 0 20px ${service.accentColor}60`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.textShadow = "none";
-                }}
-              >
+              {/* Title */}
+              <h3 className="font-display font-bold text-xl md:text-2xl text-foreground mb-1 md:mb-2">
                 {service.title}
               </h3>
 
               {/* Subtitle */}
-              <p className="text-muted-foreground text-sm mb-4 font-display tracking-wide">
+              <p className="text-muted-foreground text-xs md:text-sm mb-3 md:mb-4 font-display tracking-wide">
                 {service.subtitle}
               </p>
 
               {/* Description */}
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-grow">
+              <p className="text-muted-foreground text-xs md:text-sm leading-relaxed mb-4 md:mb-6 flex-grow">
                 {service.description}
               </p>
 
               {/* Details with colored dots */}
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-2 md:space-y-3 mb-5 md:mb-8">
                 {service.details.map((detail) => (
-                  <li key={detail} className="text-sm text-muted-foreground flex items-center gap-3">
+                  <li key={detail} className="text-xs md:text-sm text-muted-foreground flex items-center gap-2 md:gap-3">
                     <span 
-                      className="w-2 h-2 flex-shrink-0"
+                      className="w-1.5 h-1.5 md:w-2 md:h-2 flex-shrink-0"
                       style={{ backgroundColor: service.accentColor }}
                     />
                     {detail}
@@ -192,13 +171,9 @@ const ServicesSection = () => {
               {/* CTA */}
               <Button 
                 variant={service.ctaVariant} 
-                className="w-full mt-auto"
+                size="sm"
+                className="w-full mt-auto text-xs md:text-sm"
                 onClick={() => window.open("https://wa.me/393465296610", "_blank")}
-                style={{
-                  boxShadow: service.ctaVariant === "neonYellow" 
-                    ? "0 0 20px hsl(60 100% 50% / 0.3)" 
-                    : "none"
-                }}
               >
                 {service.cta}
               </Button>

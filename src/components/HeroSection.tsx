@@ -9,7 +9,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden pt-[70px]">
+    <section id="hero" className="relative min-h-screen flex items-end overflow-hidden pt-[60px] md:pt-[70px]">
       {/* Background image with layered overlays */}
       <div className="absolute inset-0">
         <img 
@@ -32,9 +32,9 @@ const HeroSection = () => {
           }}
         />
         
-        {/* Layer 4: Diagonal lines decoration */}
+        {/* Layer 4: Diagonal lines decoration - hidden on mobile */}
         <div 
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.03] hidden md:block"
           style={{
             backgroundImage: `repeating-linear-gradient(
               45deg,
@@ -47,35 +47,35 @@ const HeroSection = () => {
         />
       </div>
 
-      {/* Decorative neon blurs - more dramatic */}
-      <div className="absolute top-1/4 left-10 w-64 h-64 bg-[#00d4ff]/25 blur-[150px]" />
-      <div className="absolute bottom-1/4 right-10 w-72 h-72 bg-[#ff00aa]/20 blur-[150px]" />
-      <div className="absolute top-1/3 left-1/3 w-[500px] h-[500px] bg-[#ffff00]/5 blur-[250px]" />
+      {/* Decorative neon blurs - smaller on mobile */}
+      <div className="absolute top-1/4 left-5 md:left-10 w-32 md:w-64 h-32 md:h-64 bg-[#00d4ff]/25 blur-[100px] md:blur-[150px]" />
+      <div className="absolute bottom-1/4 right-5 md:right-10 w-40 md:w-72 h-40 md:h-72 bg-[#ff00aa]/20 blur-[100px] md:blur-[150px]" />
+      <div className="absolute top-1/3 left-1/3 w-[200px] md:w-[500px] h-[200px] md:h-[500px] bg-[#ffff00]/5 blur-[150px] md:blur-[250px]" />
 
-      {/* Geometric accent lines */}
-      <div className="absolute top-[70px] left-0 w-[2px] h-[40%] bg-gradient-to-b from-[#00d4ff] to-transparent opacity-50" />
-      <div className="absolute bottom-0 right-20 w-[2px] h-[30%] bg-gradient-to-t from-[#ff00aa] to-transparent opacity-40" />
-      <div className="absolute top-[100px] right-[15%] w-[100px] h-[2px] bg-[#00d4ff]/30" />
-      <div className="absolute bottom-[20%] left-[10%] w-[150px] h-[2px] bg-[#ff00aa]/20" />
+      {/* Geometric accent lines - hidden on mobile */}
+      <div className="absolute top-[70px] left-0 w-[2px] h-[40%] bg-gradient-to-b from-[#00d4ff] to-transparent opacity-50 hidden md:block" />
+      <div className="absolute bottom-0 right-20 w-[2px] h-[30%] bg-gradient-to-t from-[#ff00aa] to-transparent opacity-40 hidden md:block" />
+      <div className="absolute top-[100px] right-[15%] w-[100px] h-[2px] bg-[#00d4ff]/30 hidden md:block" />
+      <div className="absolute bottom-[20%] left-[10%] w-[150px] h-[2px] bg-[#ff00aa]/20 hidden md:block" />
 
-      {/* Logo HZ - Top right, BIGGER */}
+      {/* Logo HZ - Top right, smaller on mobile */}
       <div 
-        className="absolute top-[130px] right-8 md:right-16 w-[100px] h-[100px] md:w-[120px] md:h-[120px] border-2 border-primary bg-[#1a1a1a]/90 backdrop-blur-sm flex items-center justify-center z-20 animate-scale-in"
+        className="absolute top-[80px] md:top-[130px] right-4 md:right-16 w-[60px] h-[60px] md:w-[120px] md:h-[120px] border-2 border-primary bg-[#1a1a1a]/90 backdrop-blur-sm flex items-center justify-center z-20 animate-scale-in"
         style={{ 
           animationDelay: "0.1s", 
           animationFillMode: "both",
-          boxShadow: "0 0 30px hsl(60 100% 50% / 0.4), 0 0 60px hsl(60 100% 50% / 0.2)"
+          boxShadow: "0 0 20px hsl(60 100% 50% / 0.4), 0 0 40px hsl(60 100% 50% / 0.2)"
         }}
       >
-        <span className="text-primary font-display font-black text-4xl md:text-5xl animate-neon-pulse">HZ</span>
+        <span className="text-primary font-display font-black text-2xl md:text-5xl animate-neon-pulse">HZ</span>
       </div>
 
       {/* Content - ASYMMETRIC, LEFT aligned */}
-      <div className="relative z-10 w-full px-6 md:px-10 lg:px-16 pb-20 md:pb-32 max-w-[1400px]">
+      <div className="relative z-10 w-full px-4 md:px-10 lg:px-16 pb-16 md:pb-32 max-w-[1400px]">
         <div className="max-w-4xl">
           {/* H1 - Top left, with text stroke effect */}
           <h1 
-            className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-4 md:mb-6 tracking-[0.15em] leading-[1.1] animate-fade-in"
+            className="font-display font-bold text-[1.5rem] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-3 md:mb-6 tracking-[0.08em] md:tracking-[0.15em] leading-[1.15] animate-fade-in"
             style={{ 
               animationDelay: "0.2s", 
               animationFillMode: "both",
@@ -88,12 +88,12 @@ const HeroSection = () => {
 
           {/* H2 - Yellow with DRAMATIC glow */}
           <h2 
-            className="font-display font-black text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[5.5rem] leading-[1.05] mb-6 md:mb-10 animate-fade-in"
+            className="font-display font-black text-[1.4rem] sm:text-2xl md:text-4xl lg:text-5xl xl:text-[5.5rem] leading-[1.1] mb-5 md:mb-10 animate-fade-in"
             style={{ 
               animationDelay: "0.4s", 
               animationFillMode: "both",
               color: "#ffff00",
-              letterSpacing: "0.12em",
+              letterSpacing: "0.06em",
               textShadow: `
                 0 0 10px #ffff00,
                 0 0 20px #ffff00,
@@ -109,22 +109,22 @@ const HeroSection = () => {
 
           {/* Subtext - Left aligned */}
           <p 
-            className="font-serif italic text-base sm:text-lg md:text-xl text-[#b0b0b0] max-w-xl mb-8 md:mb-12 leading-relaxed animate-fade-in"
+            className="font-serif italic text-sm sm:text-base md:text-xl text-[#b0b0b0] max-w-md md:max-w-xl mb-6 md:mb-12 leading-relaxed animate-fade-in"
             style={{ animationDelay: "0.6s", animationFillMode: "both" }}
           >
             Trasformo capi in identità personali. Ogni pezzo racconta una storia.
           </p>
 
-          {/* CTA Button - Left aligned */}
+          {/* CTA Button - Left aligned, smaller on mobile */}
           <div 
             className="animate-fade-in"
             style={{ animationDelay: "0.8s", animationFillMode: "both" }}
           >
             <Button 
               variant="hero" 
-              size="xl"
+              size="lg"
               onClick={scrollToNext}
-              className="min-w-[280px]"
+              className="w-full sm:w-auto min-w-0 sm:min-w-[280px] text-sm md:text-base py-5 md:py-6"
               style={{
                 boxShadow: "0 0 30px hsl(60 100% 50% / 0.5), 0 10px 40px rgba(0,0,0,0.5)"
               }}
@@ -138,10 +138,10 @@ const HeroSection = () => {
       {/* Scroll indicator */}
       <button 
         onClick={scrollToNext}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-scroll-indicator z-20"
+        className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors animate-scroll-indicator z-20"
         aria-label="Scroll to next section"
       >
-        <ChevronDown className="w-10 h-10" />
+        <ChevronDown className="w-8 h-8 md:w-10 md:h-10" />
       </button>
 
       {/* Bottom decorative line - Cyan glow */}

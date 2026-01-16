@@ -66,11 +66,11 @@ const TransformationSection = () => {
   return (
     <section 
       ref={sectionRef}
-      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
+      className="py-12 md:py-20 lg:py-28 px-4 md:px-10 lg:px-16 bg-[#1a1a1a] relative overflow-hidden"
     >
       {/* Background pattern */}
       <div 
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.03] hidden md:block"
         style={{
           backgroundImage: `
             linear-gradient(45deg, hsl(191 100% 50% / 0.3) 1px, transparent 1px),
@@ -80,17 +80,17 @@ const TransformationSection = () => {
         }}
       />
 
-      {/* Cyan accent line on right */}
-      <div className="absolute right-0 top-[10%] bottom-[10%] w-[2px] bg-gradient-to-b from-transparent via-[#00d4ff]/50 to-transparent" />
+      {/* Cyan accent line on right - hidden on mobile */}
+      <div className="absolute right-0 top-[10%] bottom-[10%] w-[2px] bg-gradient-to-b from-transparent via-[#00d4ff]/50 to-transparent hidden md:block" />
 
-      {/* Decorative glows */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-secondary/15 blur-[180px]" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-accent/15 blur-[180px]" />
+      {/* Decorative glows - smaller on mobile */}
+      <div className="absolute top-0 left-0 w-48 md:w-96 h-48 md:h-96 bg-secondary/15 blur-[120px] md:blur-[180px]" />
+      <div className="absolute bottom-0 right-0 w-48 md:w-96 h-48 md:h-96 bg-accent/15 blur-[120px] md:blur-[180px]" />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        {/* ASYMMETRIC layout - image offset left */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left: Image carousel - takes more space, offset */}
+        {/* RESPONSIVE layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+          {/* Left: Image carousel */}
           <div 
             className={`lg:col-span-7 relative group transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"
@@ -99,12 +99,12 @@ const TransformationSection = () => {
             onMouseLeave={() => setIsAutoPlaying(true)}
           >
             <div 
-              className="diagonal-cut border-4 border-[#00d4ff] aspect-[4/5] bg-[#0f2f2f] overflow-hidden relative"
+              className="diagonal-cut border-3 md:border-4 border-[#00d4ff] aspect-[4/5] bg-[#0f2f2f] overflow-hidden relative"
               style={{
                 boxShadow: `
-                  0 0 30px hsl(191 100% 50% / 0.4),
-                  0 20px 60px rgba(0,0,0,0.6),
-                  inset 0 0 60px hsl(191 100% 50% / 0.1)
+                  0 0 20px hsl(191 100% 50% / 0.3),
+                  0 15px 40px rgba(0,0,0,0.5),
+                  inset 0 0 40px hsl(191 100% 50% / 0.1)
                 `
               }}
             >
@@ -130,30 +130,30 @@ const TransformationSection = () => {
               {/* Navigation arrows */}
               <button
                 onClick={prevSlide}
-                className="absolute left-4 top-1/2 -translate-y-1/2 w-14 h-14 bg-[#1a1a1a]/90 border-2 border-[#0f2f2f] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:border-primary hover:shadow-[0_0_25px_hsl(60,100%,50%,0.5)]"
+                className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-[#1a1a1a]/90 border-2 border-[#0f2f2f] flex items-center justify-center opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:border-primary hover:shadow-[0_0_25px_hsl(60,100%,50%,0.5)]"
                 aria-label="Previous slide"
               >
-                <ChevronLeft className="w-7 h-7" />
+                <ChevronLeft className="w-5 h-5 md:w-7 md:h-7" />
               </button>
               <button
                 onClick={nextSlide}
-                className="absolute right-4 top-1/2 -translate-y-1/2 w-14 h-14 bg-[#1a1a1a]/90 border-2 border-[#0f2f2f] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 hover:border-primary hover:shadow-[0_0_25px_hsl(60,100%,50%,0.5)]"
+                className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-14 md:h-14 bg-[#1a1a1a]/90 border-2 border-[#0f2f2f] flex items-center justify-center opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 hover:border-primary hover:shadow-[0_0_25px_hsl(60,100%,50%,0.5)]"
                 aria-label="Next slide"
               >
-                <ChevronRight className="w-7 h-7" />
+                <ChevronRight className="w-5 h-5 md:w-7 md:h-7" />
               </button>
             </div>
 
             {/* Progress dots */}
-            <div className="flex justify-center gap-4 mt-8">
+            <div className="flex justify-center gap-3 md:gap-4 mt-5 md:mt-8">
               {carouselImages.map((_, index) => (
                 <button
                   key={index}
                   onClick={() => goToSlide(index)}
-                  className={`h-3 transition-all duration-300 ${
+                  className={`h-2 md:h-3 transition-all duration-300 ${
                     index === currentIndex 
-                      ? "bg-primary w-12" 
-                      : "bg-[#0f2f2f] w-8 hover:bg-muted-foreground"
+                      ? "bg-primary w-8 md:w-12" 
+                      : "bg-[#0f2f2f] w-5 md:w-8 hover:bg-muted-foreground"
                   }`}
                   style={index === currentIndex ? {
                     boxShadow: "0 0 15px hsl(60 100% 50% / 0.6)"
@@ -163,35 +163,34 @@ const TransformationSection = () => {
               ))}
             </div>
             
-            {/* Decorative accent - geometric */}
+            {/* Decorative accent - hidden on mobile */}
             <div 
-              className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-primary -z-10"
+              className="absolute -bottom-6 -right-6 w-32 h-32 border-2 border-primary -z-10 hidden md:block"
               style={{ boxShadow: "0 0 20px hsl(60 100% 50% / 0.2)" }}
             />
-            <div className="absolute -top-4 -left-4 w-16 h-16 border-2 border-[#00d4ff] -z-10 opacity-50" />
           </div>
 
-          {/* Right: Poetic copy - offset right */}
+          {/* Right: Poetic copy */}
           <div 
             className={`lg:col-span-5 lg:pl-8 transition-all duration-1000 delay-300 ${
               isVisible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-10"
             }`}
           >
-            <div className="space-y-8 font-serif italic text-lg md:text-xl text-foreground leading-relaxed">
-              <p className="relative pl-6 border-l-4 border-[#00d4ff]/50">
+            <div className="space-y-4 md:space-y-8 font-serif italic text-base md:text-xl text-foreground leading-relaxed">
+              <p className="relative pl-4 md:pl-6 border-l-3 md:border-l-4 border-[#00d4ff]/50">
                 Ci sono cose che il tempo consuma.<br />
                 E cose che il tempo <span className="text-[#00d4ff] not-italic font-semibold">trasforma</span>.
               </p>
               
-              <p>
+              <p className="text-sm md:text-xl">
                 Questo non è un servizio di riparazione.<br />
                 È un atto di <span className="text-[#ff00aa]">memoria</span> cucito sui tessuti.
               </p>
               
-              <p className="text-xl md:text-2xl">
+              <p className="text-base md:text-2xl">
                 Io non faccio vestiti nuovi.<br />
                 <span 
-                  className="not-italic font-display font-bold text-2xl md:text-3xl block mt-2"
+                  className="not-italic font-display font-bold text-xl md:text-3xl block mt-2"
                   style={{
                     color: "#ffff00",
                     textShadow: "0 0 15px rgba(255,255,0,0.6), 0 0 30px rgba(255,255,0,0.3)"
@@ -199,14 +198,14 @@ const TransformationSection = () => {
                 >
                   Trasformo storie in indumenti.
                 </span>
-                <span className="block mt-2">E li rendo tuoi.</span>
+                <span className="block mt-2 text-sm md:text-xl">E li rendo tuoi.</span>
               </p>
               
-              <p>
+              <p className="text-sm md:text-xl">
                 Non seguo trend. Non copio. Non replico.
               </p>
               
-              <p className="text-muted-foreground">
+              <p className="text-muted-foreground text-sm md:text-lg">
                 Ogni pezzo che lascio andare via non torna più.<br />
                 <span className="text-[#00d4ff] not-italic font-display font-semibold">
                   Perché è stato creato solo per TE.
@@ -214,10 +213,11 @@ const TransformationSection = () => {
               </p>
             </div>
 
-            <div className="pt-10">
+            <div className="pt-6 md:pt-10">
               <Button 
                 variant="neonOutline" 
-                size="lg"
+                size="default"
+                className="w-full sm:w-auto"
                 onClick={() => document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth" })}
                 style={{
                   boxShadow: "0 5px 30px rgba(0,0,0,0.4)"

@@ -21,7 +21,7 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[1000] h-[70px] flex items-center justify-between px-6 md:px-10 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-[1000] h-[60px] md:h-[70px] flex items-center justify-between px-4 md:px-10 transition-all duration-500 ${
         isScrolled
           ? "bg-[#1a1a1a] shadow-[0_4px_30px_rgba(0,0,0,0.8)]"
           : "bg-[#1a1a1a]/80"
@@ -36,9 +36,9 @@ const Header = () => {
       {/* Logo - Left */}
       <button
         onClick={() => scrollToSection("hero")}
-        className="group flex items-center justify-center w-[44px] h-[44px] border-2 border-primary bg-[#1a1a1a] transition-all duration-300 hover:shadow-[0_0_20px_hsl(191,100%,50%,0.5)]"
+        className="group flex items-center justify-center w-[36px] h-[36px] md:w-[44px] md:h-[44px] border-2 border-primary bg-[#1a1a1a] transition-all duration-300 hover:shadow-[0_0_20px_hsl(191,100%,50%,0.5)]"
       >
-        <span className="text-primary font-display font-black text-lg group-hover:animate-neon-pulse">
+        <span className="text-primary font-display font-black text-base md:text-lg group-hover:animate-neon-pulse">
           HZ
         </span>
       </button>
@@ -69,11 +69,11 @@ const Header = () => {
       <Button
         variant="neonYellow"
         size="sm"
-        className="gap-2 text-xs md:text-sm"
+        className="gap-1.5 text-[10px] md:text-sm px-3 md:px-5 h-8 md:h-9"
         onClick={() => window.open("https://wa.me/393465296610", "_blank")}
       >
-        <MessageCircle className="w-4 h-4" />
-        <span className="hidden sm:inline">WHATSAPP</span>
+        <MessageCircle className="w-3.5 h-3.5 md:w-4 md:h-4" />
+        <span className="hidden xs:inline">WHATSAPP</span>
       </Button>
     </header>
   );

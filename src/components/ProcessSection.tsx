@@ -45,7 +45,7 @@ const ProcessSection = () => {
           setIsVisible(true);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.1 }
     );
 
     if (sectionRef.current) {
@@ -70,11 +70,11 @@ const ProcessSection = () => {
     <section 
       ref={sectionRef}
       id="process" 
-      className="section-padding bg-[#1a1a1a] relative overflow-hidden"
+      className="py-12 md:py-20 lg:py-28 px-4 md:px-10 bg-[#1a1a1a] relative overflow-hidden"
     >
-      {/* Background pattern */}
+      {/* Background pattern - hidden on mobile */}
       <div 
-        className="absolute inset-0 opacity-[0.02]"
+        className="absolute inset-0 opacity-[0.02] hidden md:block"
         style={{
           backgroundImage: `
             repeating-linear-gradient(
@@ -88,20 +88,17 @@ const ProcessSection = () => {
         }}
       />
 
-      {/* Decorative glows */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-accent/10 blur-[200px] -translate-y-1/2" />
-      <div className="absolute top-1/2 right-0 w-96 h-96 bg-secondary/10 blur-[200px] -translate-y-1/2" />
-
-      {/* Cyan accent on right */}
-      <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#00d4ff]/40 to-transparent" />
+      {/* Decorative glows - smaller on mobile */}
+      <div className="absolute top-1/2 left-0 w-48 md:w-96 h-48 md:h-96 bg-accent/10 blur-[150px] md:blur-[200px] -translate-y-1/2" />
+      <div className="absolute top-1/2 right-0 w-48 md:w-96 h-48 md:h-96 bg-secondary/10 blur-[150px] md:blur-[200px] -translate-y-1/2" />
 
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Section header */}
-        <div className={`text-center mb-20 transition-all duration-700 ${
+        <div className={`text-center mb-12 md:mb-20 transition-all duration-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
           <h2 
-            className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4"
+            className="font-display font-bold text-2xl md:text-4xl lg:text-5xl text-foreground mb-3 md:mb-4"
             style={{ textShadow: "2px 4px 20px rgba(0,0,0,0.5)" }}
           >
             IL <span 
@@ -111,105 +108,93 @@ const ProcessSection = () => {
               }}
             >PROCESSO</span>
           </h2>
-          <p className="text-muted-foreground text-lg">
+          <p className="text-muted-foreground text-sm md:text-lg">
             Come avviene la magia
           </p>
         </div>
 
-        {/* Timeline */}
+        {/* Timeline - simplified for mobile */}
         <div className="relative">
-          {/* Vertical line - fills with color */}
-          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-[#0f2f2f] md:-translate-x-1/2">
+          {/* Vertical line */}
+          <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-1 bg-[#0f2f2f] md:-translate-x-1/2">
             <div 
               className="absolute top-0 left-0 right-0 transition-all duration-1000 ease-out"
               style={{ 
                 height: `${((activeStep + 1) / steps.length) * 100}%`,
                 background: "linear-gradient(180deg, #00d4ff, #ff00aa, #ffff00)",
-                boxShadow: "0 0 15px hsl(60 100% 50% / 0.5)"
+                boxShadow: "0 0 10px hsl(60 100% 50% / 0.4)"
               }}
             />
           </div>
 
           {/* Steps */}
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-8 md:space-y-24">
             {steps.map((step, index) => (
               <div
                 key={step.number}
-                className={`relative flex items-start gap-8 md:gap-16 ${
+                className={`relative flex items-start gap-4 md:gap-16 ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 } ${
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
                 }`}
                 style={{ 
-                  transitionDelay: `${0.2 * (index + 1)}s`,
+                  transitionDelay: `${0.15 * (index + 1)}s`,
                   transitionDuration: "0.7s"
                 }}
               >
-                {/* Timeline dot - glows when active */}
+                {/* Timeline dot */}
                 <div 
-                  className="absolute left-8 md:left-1/2 w-6 h-6 border-4 border-[#1a1a1a] md:-translate-x-1/2 z-10 transition-all duration-500"
+                  className="absolute left-5 md:left-1/2 w-4 h-4 md:w-6 md:h-6 border-3 md:border-4 border-[#1a1a1a] md:-translate-x-1/2 z-10 transition-all duration-500 -translate-x-1/2"
                   style={{ 
                     backgroundColor: step.accentColor,
-                    boxShadow: index <= activeStep ? `0 0 25px ${step.accentColor}` : "none"
+                    boxShadow: index <= activeStep ? `0 0 20px ${step.accentColor}` : "none"
                   }}
                 />
 
-                {/* Content card - PREMIUM with shadow */}
-                <div className={`ml-20 md:ml-0 md:w-[45%] ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
+                {/* Content card */}
+                <div className={`ml-10 md:ml-0 md:w-[45%] ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
                   <div 
-                    className="border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-8 group hover:-translate-y-2 transition-all duration-300"
+                    className="border-2 border-[#0f2f2f] bg-[#1a1a1a]/90 backdrop-blur-sm p-4 md:p-8 group hover:-translate-y-1 transition-all duration-300"
                     style={{
-                      boxShadow: "0 10px 40px rgba(0,0,0,0.5)",
-                      borderLeftWidth: "6px",
+                      boxShadow: "0 8px 30px rgba(0,0,0,0.4)",
+                      borderLeftWidth: "4px",
                       borderLeftColor: step.accentColor + "40"
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = step.accentColor;
-                      e.currentTarget.style.boxShadow = `0 20px 60px rgba(0,0,0,0.6), 0 0 40px ${step.accentColor}40`;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = "#0f2f2f";
-                      e.currentTarget.style.borderLeftColor = step.accentColor + "40";
-                      e.currentTarget.style.boxShadow = "0 10px 40px rgba(0,0,0,0.5)";
                     }}
                   >
                     {/* Step number and icon */}
-                    <div className="flex items-center gap-4 mb-4">
+                    <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-4">
                       <span 
-                        className="font-display font-black text-5xl"
+                        className="font-display font-black text-3xl md:text-5xl"
                         style={{ 
                           color: step.accentColor,
-                          textShadow: `0 0 20px ${step.accentColor}60`
+                          textShadow: `0 0 15px ${step.accentColor}50`
                         }}
                       >
                         {step.number}
                       </span>
                       <step.icon 
-                        className="w-12 h-12 group-hover:animate-icon-pulse" 
+                        className="w-8 h-8 md:w-12 md:h-12 group-hover:animate-icon-pulse" 
                         strokeWidth={1.5}
                         style={{ 
                           color: step.accentColor,
-                          filter: `drop-shadow(0 0 8px ${step.accentColor}50)`
+                          filter: `drop-shadow(0 0 6px ${step.accentColor}40)`
                         }}
                       />
                     </div>
 
                     {/* Title */}
-                    <h3 
-                      className="font-display font-bold text-xl text-foreground mb-3"
-                      style={{ textShadow: "1px 2px 10px rgba(0,0,0,0.5)" }}
-                    >
+                    <h3 className="font-display font-bold text-base md:text-xl text-foreground mb-2 md:mb-3">
                       {step.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-muted-foreground text-xs md:text-sm leading-relaxed">
                       {step.description}
                     </p>
                   </div>
                 </div>
 
-                {/* Empty space for alternating layout */}
+                {/* Empty space for alternating layout - desktop only */}
                 <div className="hidden md:block md:w-[45%]" />
               </div>
             ))}
@@ -217,15 +202,16 @@ const ProcessSection = () => {
         </div>
 
         {/* Bottom CTA */}
-        <div className={`text-center mt-24 transition-all duration-700 delay-1000 ${
+        <div className={`text-center mt-12 md:mt-24 transition-all duration-700 delay-1000 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}>
           <Button 
             variant="hero" 
-            size="xl"
+            size="lg"
+            className="w-full sm:w-auto text-sm md:text-base"
             onClick={() => window.open("https://wa.me/393465296610", "_blank")}
             style={{
-              boxShadow: "0 0 40px hsl(60 100% 50% / 0.5), 0 15px 50px rgba(0,0,0,0.5)"
+              boxShadow: "0 0 30px hsl(60 100% 50% / 0.4), 0 10px 40px rgba(0,0,0,0.4)"
             }}
           >
             INIZIA IL TUO REWORK ORA
