@@ -37,7 +37,7 @@ const Header = () => {
       {/* Logo - Left */}
       <button
         onClick={() => scrollToSection("hero")}
-        className="group flex items-center justify-center w-[40px] h-[40px] md:w-[48px] md:h-[48px] rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_hsl(60,100%,50%,0.5)]"
+        className="group flex items-center justify-center w-[40px] h-[40px] md:w-[48px] md:h-[48px] rounded-full overflow-hidden border-2 border-primary transition-all duration-300 hover:shadow-[0_0_20px_hsl(60,100%,50%,0.5)]"
         style={{ boxShadow: "0 0 12px hsl(60 100% 50% / 0.3)" }}
       >
         <img 

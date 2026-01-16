@@ -63,7 +63,7 @@ const HeroSection = () => {
 
       {/* Logo HZ - Top right, smaller on mobile */}
       <div 
-        className="absolute top-[80px] md:top-[130px] right-4 md:right-16 w-[70px] h-[70px] md:w-[130px] md:h-[130px] rounded-full overflow-hidden z-20 animate-scale-in"
+        className="absolute top-[80px] md:top-[130px] right-4 md:right-16 w-[70px] h-[70px] md:w-[130px] md:h-[130px] rounded-full overflow-hidden border-2 border-primary z-20 animate-scale-in"
         style={{ 
           animationDelay: "0.1s", 
           animationFillMode: "both",

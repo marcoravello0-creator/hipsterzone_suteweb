@@ -30,7 +30,7 @@ const Footer = () => {
           {/* Brand - Left */}
           <div className="text-center sm:text-left">
             <div 
-              className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden mb-3 md:mb-4"
+              className="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 rounded-full overflow-hidden border-2 border-primary mb-3 md:mb-4"
               style={{ boxShadow: "0 0 20px hsl(60 100% 50% / 0.4)" }}
             >
               <img 
