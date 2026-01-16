@@ -5,7 +5,9 @@ import heroBg from "@/assets/hero-bg.jpg";
 const HeroSection = () => {
   const scrollToNext = () => {
     const nextSection = document.getElementById("transformation");
-    nextSection?.scrollIntoView({ behavior: "smooth" });
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
@@ -75,7 +77,7 @@ const HeroSection = () => {
         <div className="max-w-4xl">
           {/* H1 - Top left, with text stroke effect */}
           <h1 
-            className="font-display font-bold text-[1.75rem] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-2 md:mb-6 tracking-[0.06em] md:tracking-[0.15em] leading-[1.15] animate-fade-in"
+            className="font-display font-bold text-[2rem] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-foreground mb-2 md:mb-6 tracking-[0.04em] md:tracking-[0.15em] leading-[1.1] animate-fade-in"
             style={{ 
               animationDelay: "0.2s", 
               animationFillMode: "both",
@@ -88,7 +90,7 @@ const HeroSection = () => {
 
           {/* H2 - Yellow with DRAMATIC glow */}
           <h2 
-            className="font-display font-black text-[1.6rem] sm:text-2xl md:text-4xl lg:text-5xl xl:text-[5.5rem] leading-[1.1] mb-4 md:mb-10 animate-fade-in"
+            className="font-display font-black text-[1.85rem] sm:text-3xl md:text-4xl lg:text-5xl xl:text-[5.5rem] leading-[1.05] mb-4 md:mb-10 animate-fade-in"
             style={{ 
               animationDelay: "0.4s", 
               animationFillMode: "both",
@@ -109,7 +111,7 @@ const HeroSection = () => {
 
           {/* Subtext - Left aligned */}
           <p 
-            className="font-serif italic text-sm sm:text-base md:text-xl text-[#b0b0b0] max-w-md md:max-w-xl mb-5 md:mb-12 leading-relaxed animate-fade-in"
+            className="font-serif italic text-base sm:text-lg md:text-xl text-[#b0b0b0] max-w-md md:max-w-xl mb-5 md:mb-12 leading-relaxed animate-fade-in"
             style={{ animationDelay: "0.6s", animationFillMode: "both" }}
           >
             Trasformo capi in identità personali. Ogni pezzo racconta una storia.
