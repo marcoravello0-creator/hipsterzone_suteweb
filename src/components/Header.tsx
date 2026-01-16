@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { MessageCircle } from "lucide-react";
+import logoHz from "@/assets/logo-hz.jpg";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -36,11 +37,14 @@ const Header = () => {
       {/* Logo - Left */}
       <button
         onClick={() => scrollToSection("hero")}
-        className="group flex items-center justify-center w-[36px] h-[36px] md:w-[44px] md:h-[44px] border-2 border-primary bg-[#1a1a1a] transition-all duration-300 hover:shadow-[0_0_20px_hsl(191,100%,50%,0.5)]"
+        className="group flex items-center justify-center w-[40px] h-[40px] md:w-[48px] md:h-[48px] rounded-full overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_hsl(60,100%,50%,0.5)]"
+        style={{ boxShadow: "0 0 12px hsl(60 100% 50% / 0.3)" }}
       >
-        <span className="text-primary font-display font-black text-base md:text-lg group-hover:animate-neon-pulse">
-          HZ
-        </span>
+        <img 
+          src={logoHz} 
+          alt="Hipster Zone Logo" 
+          className="w-full h-full object-cover"
+        />
       </button>
 
       {/* Nav Links - Center (hidden on mobile) */}

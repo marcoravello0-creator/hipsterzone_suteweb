@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
+import logoHz from "@/assets/logo-hz.jpg";
 
 const HeroSection = () => {
   const scrollToNext = () => {
@@ -62,14 +63,18 @@ const HeroSection = () => {
 
       {/* Logo HZ - Top right, smaller on mobile */}
       <div 
-        className="absolute top-[80px] md:top-[130px] right-4 md:right-16 w-[60px] h-[60px] md:w-[120px] md:h-[120px] border-2 border-primary bg-[#1a1a1a]/90 backdrop-blur-sm flex items-center justify-center z-20 animate-scale-in"
+        className="absolute top-[80px] md:top-[130px] right-4 md:right-16 w-[70px] h-[70px] md:w-[130px] md:h-[130px] rounded-full overflow-hidden z-20 animate-scale-in"
         style={{ 
           animationDelay: "0.1s", 
           animationFillMode: "both",
-          boxShadow: "0 0 20px hsl(60 100% 50% / 0.4), 0 0 40px hsl(60 100% 50% / 0.2)"
+          boxShadow: "0 0 25px hsl(60 100% 50% / 0.5), 0 0 50px hsl(60 100% 50% / 0.25)"
         }}
       >
-        <span className="text-primary font-display font-black text-2xl md:text-5xl animate-neon-pulse">HZ</span>
+        <img 
+          src={logoHz} 
+          alt="Hipster Zone Logo" 
+          className="w-full h-full object-cover"
+        />
       </div>
 
       {/* Content - ASYMMETRIC, LEFT aligned */}
