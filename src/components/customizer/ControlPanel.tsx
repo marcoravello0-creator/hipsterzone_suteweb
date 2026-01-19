@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { 
   Save, Download, RotateCcw, MessageCircle, 
-  Trash2, ZoomIn, ZoomOut, RotateCw 
+  Trash2, Loader2 
 } from "lucide-react";
 import Konva from "konva";
 
@@ -13,6 +13,7 @@ interface ControlPanelProps {
   onExport2D: () => void;
   onWhatsApp: () => void;
   stageRef: React.RefObject<Konva.Stage>;
+  isSaving?: boolean;
 }
 
 const ControlPanel = ({
@@ -23,6 +24,7 @@ const ControlPanel = ({
   onExport2D,
   onWhatsApp,
   stageRef,
+  isSaving = false,
 }: ControlPanelProps) => {
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 p-3 bg-[#1a1a1a] border-t-2 border-[#0f2f2f]">
@@ -57,9 +59,10 @@ const ControlPanel = ({
           size="sm"
           onClick={onSave}
           className="gap-1.5"
+          disabled={isSaving}
         >
-          <Save size={14} />
-          <span className="hidden sm:inline">SALVA</span>
+          {isSaving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+          <span className="hidden sm:inline">{isSaving ? "SALVATAGGIO..." : "SALVA"}</span>
         </Button>
 
         <Button
