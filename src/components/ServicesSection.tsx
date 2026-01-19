@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Pencil, Link } from "lucide-react";
+import CustomizerModal from "@/components/customizer/CustomizerModal";
 
 const services = [
   {
@@ -15,7 +16,8 @@ const services = [
     ],
     cta: "SCRIVIMI IL MIO REWORK",
     ctaVariant: "neonYellow" as const,
-    glowColor: "191 100% 50%", // cyan
+    ctaAction: "whatsapp" as const,
+    glowColor: "191 100% 50%",
     accentColor: "#00d4ff",
   },
   {
@@ -28,9 +30,10 @@ const services = [
       "Consulting: Gratuita",
       "Stile: Completamente tuo"
     ],
-    cta: "PRENOTA BRIEFING GRATUITO",
-    ctaVariant: "neonOutline" as const,
-    glowColor: "320 100% 50%", // magenta
+    cta: "CREA IL TUO DESIGN",
+    ctaVariant: "neonYellow" as const,
+    ctaAction: "customizer" as const,
+    glowColor: "320 100% 50%",
     accentColor: "#ff00aa",
   },
   {
@@ -45,13 +48,15 @@ const services = [
     ],
     cta: "SCOPRI ACCESSORI",
     ctaVariant: "neonOutline" as const,
-    glowColor: "191 100% 50%", // cyan
+    ctaAction: "whatsapp" as const,
+    glowColor: "191 100% 50%",
     accentColor: "#00d4ff",
   },
 ];
 
 const ServicesSection = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -70,6 +75,14 @@ const ServicesSection = () => {
 
     return () => observer.disconnect();
   }, []);
+
+  const handleCTAClick = (action: string) => {
+    if (action === "customizer") {
+      setIsCustomizerOpen(true);
+    } else {
+      window.open("https://wa.me/393465296610", "_blank");
+    }
+  };
 
   return (
     <section 
@@ -173,7 +186,7 @@ const ServicesSection = () => {
                 variant={service.ctaVariant} 
                 size="sm"
                 className="w-full mt-auto text-xs md:text-sm"
-                onClick={() => window.open("https://wa.me/393465296610", "_blank")}
+                onClick={() => handleCTAClick(service.ctaAction)}
               >
                 {service.cta}
               </Button>
@@ -181,6 +194,12 @@ const ServicesSection = () => {
           ))}
         </div>
       </div>
+
+      {/* Customizer Modal */}
+      <CustomizerModal 
+        isOpen={isCustomizerOpen} 
+        onClose={() => setIsCustomizerOpen(false)} 
+      />
     </section>
   );
 };
