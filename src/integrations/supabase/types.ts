@@ -14,7 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      customizer_designs: {
+        Row: {
+          created_at: string
+          garment_image_url: string
+          garment_type: string
+          id: string
+          patches: Json
+          preview_image_url: string | null
+          session_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          garment_image_url: string
+          garment_type: string
+          id?: string
+          patches?: Json
+          preview_image_url?: string | null
+          session_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          garment_image_url?: string
+          garment_type?: string
+          id?: string
+          patches?: Json
+          preview_image_url?: string | null
+          session_id?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

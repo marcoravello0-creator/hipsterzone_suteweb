@@ -8,8 +8,9 @@ import Canvas3D from "./Canvas3D";
 import PatchLibrary from "./PatchLibrary";
 import ControlPanel from "./ControlPanel";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { uploadImage, saveDesign, updateDesign } from "@/lib/designStorage";
 
 interface SplitCanvasViewProps {
   uploadedImage: string;
@@ -22,6 +23,9 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
   const [patches, setPatches] = useState<Patch[]>([]);
   const [selectedPatchId, setSelectedPatchId] = useState<string | null>(null);
   const [undoStack, setUndoStack] = useState<Patch[][]>([]);
+  const [isSaving, setIsSaving] = useState(false);
+  const [savedDesignId, setSavedDesignId] = useState<string | null>(null);
+  const [garmentImageUrl, setGarmentImageUrl] = useState<string | null>(null);
   const stageRef = useRef<Konva.Stage>(null);
 
   // Generate unique ID for patches
@@ -100,20 +104,63 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
     }
   }, [patches]);
 
-  // Save design (to localStorage)
-  const handleSave = useCallback(() => {
-    const design = {
-      uploadedImage,
-      garmentType,
-      patches,
-      savedAt: new Date().toISOString(),
-    };
-    localStorage.setItem("hipsterzone-design", JSON.stringify(design));
-    toast({
-      title: "Design salvato!",
-      description: "Puoi tornare quando vuoi per modificarlo",
-    });
-  }, [uploadedImage, garmentType, patches]);
+  // Save design to cloud
+  const handleSave = useCallback(async () => {
+    setIsSaving(true);
+    
+    try {
+      // First, upload the garment image if not already uploaded
+      let imageUrl = garmentImageUrl;
+      if (!imageUrl) {
+        imageUrl = await uploadImage(uploadedImage, "garments");
+        if (!imageUrl) {
+          throw new Error("Failed to upload garment image");
+        }
+        setGarmentImageUrl(imageUrl);
+      }
+
+      // Get preview image from canvas
+      let previewUrl: string | undefined;
+      if (stageRef.current) {
+        const previewDataUrl = stageRef.current.toDataURL({ pixelRatio: 1 });
+        previewUrl = await uploadImage(previewDataUrl, "previews") || undefined;
+      }
+
+      if (savedDesignId) {
+        // Update existing design
+        const success = await updateDesign(savedDesignId, patches, previewUrl);
+        if (success) {
+          toast({
+            title: "Design aggiornato!",
+            description: "Le modifiche sono state salvate nel cloud",
+          });
+        } else {
+          throw new Error("Failed to update design");
+        }
+      } else {
+        // Save new design
+        const designId = await saveDesign(imageUrl, garmentType, patches, previewUrl);
+        if (designId) {
+          setSavedDesignId(designId);
+          toast({
+            title: "Design salvato nel cloud!",
+            description: "Puoi tornare quando vuoi per modificarlo",
+          });
+        } else {
+          throw new Error("Failed to save design");
+        }
+      }
+    } catch (error) {
+      console.error("Error saving design:", error);
+      toast({
+        title: "Errore nel salvataggio",
+        description: "Si è verificato un errore. Riprova più tardi.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSaving(false);
+    }
+  }, [uploadedImage, garmentType, patches, garmentImageUrl, savedDesignId]);
 
   // Export 2D image
   const handleExport2D = useCallback(() => {
@@ -183,6 +230,7 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
               </h2>
               <p className="text-[10px] text-muted-foreground">
                 {garmentType.toUpperCase()} • {patches.length}/10 patch • Clicca patch per selezionare, X per eliminare
+                {savedDesignId && <span className="text-green-400 ml-2">✓ Salvato</span>}
               </p>
             </div>
           </div>
@@ -239,6 +287,7 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
           onExport2D={handleExport2D}
           onWhatsApp={handleWhatsApp}
           stageRef={stageRef}
+          isSaving={isSaving}
         />
       </div>
     </DndProvider>
