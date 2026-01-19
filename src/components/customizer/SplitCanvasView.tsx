@@ -45,6 +45,7 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
       id: generateId(),
       name: libraryPatch.name,
       imageUrl: libraryPatch.imageUrl,
+      libraryId: libraryPatch.id, // Store the library ID to get correct icon
       x,
       y,
       scale: 1,
@@ -73,6 +74,10 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
     setUndoStack((prev) => [...prev, patches]);
     setPatches((prev) => prev.filter((p) => p.id !== id));
     setSelectedPatchId(null);
+    toast({
+      title: "Patch eliminata",
+      description: "La patch è stata rimossa dal design",
+    });
   }, [patches]);
 
   // Delete selected patch
@@ -177,7 +182,7 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
                 CREA IL TUO <span className="text-primary">DESIGN</span>
               </h2>
               <p className="text-[10px] text-muted-foreground">
-                {garmentType.toUpperCase()} • {patches.length}/10 patch
+                {garmentType.toUpperCase()} • {patches.length}/10 patch • Clicca patch per selezionare, X per eliminare
               </p>
             </div>
           </div>
@@ -214,6 +219,7 @@ const SplitCanvasView = ({ uploadedImage, garmentType, onBack, onClose }: SplitC
               <Canvas3D
                 patches={patches}
                 uploadedImage={uploadedImage}
+                garmentType={garmentType}
               />
             </div>
           </div>
